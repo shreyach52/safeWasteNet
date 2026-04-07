@@ -94,6 +94,7 @@ npm run dev
 - Apoorva N Mudabagil - https://github.com/ApoorvA-Jet04
 - Shreya C H - https://github.com/shreyach52
 - Jayani lakshmikanth - https://github.com/jayanilk
+- Shrusti V Patil - https://github.com/shrustivpatil4-commits
 
 ## 📄 License
 This project is licensed under the MIT License.
