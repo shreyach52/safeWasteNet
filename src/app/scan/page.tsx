@@ -75,28 +75,31 @@ export default function ScanPage() {
   };
 
   return (
-    <div className="min-h-screen font-sans" style={{ backgroundColor: '#070b0f', color: '#e2e8f0' }}>
+    <div className="min-h-screen font-sans text-white">
       {/* Header */}
-      <header className="flex justify-between items-center p-6 border-b border-gray-800">
+      <header className="flex justify-between items-center p-6 border-b border-white/10 bg-white/5 backdrop-blur-xl">
         <div className="flex items-center gap-4">
-          <Link href="/" className="hover:text-[#00e5b0] transition-colors p-2 rounded-full hover:bg-gray-800" aria-label="Go back">
+          <Link href="/" className="hover:text-white transition-colors p-2 rounded-full hover:bg-white/10" aria-label="Go back">
             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
               <path d="M19 12H5"></path>
               <path d="M12 19l-7-7 7-7"></path>
             </svg>
           </Link>
-          <h1 className="text-2xl font-bold tracking-tight text-white">📸 Scan Waste</h1>
+          <div className="flex flex-col">
+            <h1 className="text-2xl font-bold tracking-tight text-white">📸 Scan Waste</h1>
+            <div className="heading-accent" />
+          </div>
         </div>
       </header>
 
       <main className="max-w-3xl mx-auto p-6 md:p-10 flex flex-col gap-8">
         
         {/* Tabs */}
-        <div className="flex border-b border-gray-800 mb-4">
-          <button className="px-6 py-3 border-b-2 font-medium transition-colors" style={{ borderColor: '#00e5b0', color: '#00e5b0' }}>
+        <div className="flex border-b border-white/10 mb-4">
+          <button className="px-6 py-3 border-b-2 border-[#e91e8c] font-bold text-[#e91e8c] transition-colors">
             Upload Photo
           </button>
-          <Link href="/submit" className="px-6 py-3 border-b-2 border-transparent font-medium text-gray-400 hover:text-gray-200 transition-colors">
+          <Link href="/list-waste" className="px-6 py-3 border-b-2 border-transparent font-medium text-white/50 hover:text-white transition-colors">
             Type Manually
           </Link>
         </div>
@@ -106,7 +109,7 @@ export default function ScanPage() {
           <div className="flex flex-col items-center gap-6">
             <div 
               onClick={() => fileInputRef.current?.click()}
-              className="w-full h-80 rounded-2xl border-2 border-dashed border-gray-700 bg-gray-900/50 hover:bg-gray-800/50 hover:border-[#00e5b0] transition-all cursor-pointer flex flex-col items-center justify-center relative overflow-hidden group"
+              className="w-full h-80 rounded-3xl border-2 border-dashed border-white/20 bg-white/5 hover:bg-white/10 hover:border-white/40 backdrop-blur-xl transition-all cursor-pointer flex flex-col items-center justify-center relative overflow-hidden group shadow-[0_8px_32px_rgba(0,0,0,0.4)]"
             >
               <input 
                 type="file" 
@@ -118,17 +121,19 @@ export default function ScanPage() {
               {preview ? (
                 <img src={preview} alt="Upload preview" className="w-full h-full object-cover opacity-80 group-hover:opacity-50 transition-opacity" />
               ) : (
-                <div className="flex flex-col items-center text-gray-400 pointer-events-none">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="mb-4">
-                    <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
-                    <circle cx="12" cy="13" r="4"></circle>
-                  </svg>
-                  <p className="text-lg">Drop a photo or click to upload</p>
+                <div className="flex flex-col items-center text-white/60 pointer-events-none">
+                  <div className="w-16 h-16 rounded-full bg-gradient-to-r from-[#e91e8c]/20 to-[#3b82f6]/20 border border-white/15 flex items-center justify-center mb-4">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="text-white">
+                      <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+                      <circle cx="12" cy="13" r="4"></circle>
+                    </svg>
+                  </div>
+                  <p className="text-lg font-medium text-white">Drop a photo or click to upload</p>
                 </div>
               )}
               {preview && (
                 <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
-                  <span className="bg-black/80 px-4 py-2 rounded text-white font-medium">Change Photo</span>
+                  <span className="bg-black/80 px-4 py-2 rounded-xl text-white font-medium backdrop-blur-md">Change Photo</span>
                 </div>
               )}
             </div>
@@ -136,10 +141,10 @@ export default function ScanPage() {
             <button 
               onClick={handleAnalyse}
               disabled={!file}
-              className={`w-full py-4 rounded-lg font-bold text-lg transition-all ${
+              className={`w-full py-4 rounded-xl font-bold text-lg transition-all ${
                 file 
-                  ? 'bg-[#00e5b0] text-[#070b0f] hover:scale-[1.02] shadow-[0_0_20px_rgba(0,229,176,0.2)]' 
-                  : 'bg-gray-800 text-gray-500 cursor-not-allowed'
+                  ? 'btn-gradient shadow-[0_0_25px_rgba(233,30,140,0.4)] hover:scale-[1.01]' 
+                  : 'bg-white/5 text-white/30 border border-white/10 cursor-not-allowed'
               }`}
             >
               Analyse Waste &rarr;
@@ -149,63 +154,61 @@ export default function ScanPage() {
 
         {/* Loading State */}
         {isAnalysing && (
-          <div className="flex flex-col items-center justify-center h-80 gap-6">
+          <div className="flex flex-col items-center justify-center h-80 gap-6 glass-card">
             <div className="relative w-24 h-24">
-              <div className="absolute inset-0 border-4 border-[#00e5b0]/20 rounded-full"></div>
-              <div className="absolute inset-0 border-4 border-[#00e5b0] rounded-full border-t-transparent animate-spin"></div>
+              <div className="absolute inset-0 border-4 border-[#e91e8c]/20 rounded-full"></div>
+              <div className="absolute inset-0 border-4 border-[#e91e8c] rounded-full border-t-transparent animate-spin"></div>
             </div>
-            <p className="text-xl font-medium text-[#00e5b0] animate-pulse">🔬 Analysing waste...</p>
+            <p className="text-xl font-medium text-white animate-pulse">🔬 Analysing waste...</p>
           </div>
         )}
 
         {/* Result Card */}
         {result && !isAnalysing && (
           <div className="flex flex-col gap-8 animate-in fade-in slide-in-from-bottom-4 duration-500">
-            <div 
-              style={{ backgroundColor: '#0d1318', borderTop: '4px solid #00e5b0' }}
-              className="rounded-xl border border-gray-800 shadow-2xl p-6 md:p-8"
-            >
+            <div className="glass-card p-6 md:p-8">
               {/* Row 1 */}
-              <div className="text-[#00e5b0] font-mono font-medium tracking-wider text-sm mb-4">
+              <div className="text-[#00e5b0] font-sans font-bold tracking-wider text-xs uppercase mb-4 flex items-center gap-2">
+                <span className="w-2 h-2 rounded-full bg-[#00e5b0]"></span>
                 🧬 WASTE DNA FINGERPRINT
               </div>
               
               {/* Row 2 */}
               <div className="flex flex-wrap items-center gap-4 mb-8">
                 <h2 className="text-3xl md:text-4xl font-bold text-white tracking-tight">{result.wasteType}</h2>
-                <div className="bg-green-500/10 text-green-400 border border-green-500/30 px-3 py-1 rounded-full text-sm font-semibold flex items-center gap-1.5">
-                  <span className="w-2 h-2 rounded-full bg-green-500"></span>
+                <div className="bg-[#4ade80]/15 text-[#4ade80] border border-[#4ade80]/30 px-3.5 py-1 rounded-full text-sm font-semibold flex items-center gap-1.5 backdrop-blur-md">
+                  <span className="w-2 h-2 rounded-full bg-[#4ade80]"></span>
                   {result.confidence}% confident
                 </div>
               </div>
 
               {/* Grid */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
-                <div className="bg-[#111820] border border-[#1a2530] p-4 rounded-lg flex items-center gap-4">
+                <div className="bg-white/5 border border-white/10 p-4 rounded-2xl flex items-center gap-4 backdrop-blur-md">
                   <span className="text-2xl" aria-hidden="true">🧪</span>
                   <div>
-                    <div className="text-gray-400 text-xs font-medium uppercase tracking-wider mb-1">Primary Compound</div>
-                    <div className="text-gray-100 font-mono text-lg">{result.compound}</div>
+                    <div className="text-white/50 text-xs font-bold uppercase tracking-wider mb-1">Primary Compound</div>
+                    <div className="text-white font-sans text-lg font-bold">{result.compound}</div>
                   </div>
                 </div>
-                <div className="bg-[#111820] border border-[#1a2530] p-4 rounded-lg flex items-center gap-4">
+                <div className="bg-white/5 border border-white/10 p-4 rounded-2xl flex items-center gap-4 backdrop-blur-md">
                   <span className="text-2xl" aria-hidden="true">⚗️</span>
                   <div>
-                    <div className="text-gray-400 text-xs font-medium uppercase tracking-wider mb-1">pH Level</div>
-                    <div className="text-gray-100 font-mono text-lg">{result.ph}</div>
+                    <div className="text-white/50 text-xs font-bold uppercase tracking-wider mb-1">pH Level</div>
+                    <div className="text-white font-sans text-lg font-bold">{result.ph}</div>
                   </div>
                 </div>
-                <div className="bg-[#111820] border border-[#1a2530] p-4 rounded-lg flex items-center gap-4">
+                <div className="bg-white/5 border border-white/10 p-4 rounded-2xl flex items-center gap-4 backdrop-blur-md">
                   <span className="text-2xl" aria-hidden="true">🫙</span>
                   <div>
-                    <div className="text-gray-400 text-xs font-medium uppercase tracking-wider mb-1">Physical Form</div>
-                    <div className="text-gray-100 font-mono text-lg">{result.form}</div>
+                    <div className="text-white/50 text-xs font-bold uppercase tracking-wider mb-1">Physical Form</div>
+                    <div className="text-white font-sans text-lg font-bold">{result.form}</div>
                   </div>
                 </div>
-                <div className="bg-[#111820] border border-[#1a2530] p-4 rounded-lg flex items-center gap-4">
+                <div className="bg-white/5 border border-white/10 p-4 rounded-2xl flex items-center gap-4 backdrop-blur-md">
                   <span className="text-2xl" aria-hidden="true">⚠️</span>
                   <div>
-                    <div className="text-gray-400 text-xs font-medium uppercase tracking-wider mb-1">Hazard Level</div>
+                    <div className="text-white/50 text-xs font-bold uppercase tracking-wider mb-1">Hazard Level</div>
                     <div className="font-bold text-lg flex items-center gap-2" style={{ color: getHazardColor(result.hazard) }}>
                       {result.hazard} / 5
                     </div>
@@ -214,12 +217,12 @@ export default function ScanPage() {
               </div>
 
               {/* Volume Estimator Box */}
-              <div className="border border-amber-500/50 bg-amber-500/5 rounded-lg p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div className="border border-[#fbbf24]/40 bg-[#fbbf24]/10 backdrop-blur-md rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div className="flex items-center gap-3">
                   <span className="text-3xl" aria-hidden="true">📦</span>
                   <div>
-                    <div className="text-amber-500 font-bold text-xl">Estimated Volume: {result.volumeKg} kg</div>
-                    <div className="text-amber-500/70 text-sm">Estimated by AI vision analysis</div>
+                    <div className="text-[#fbbf24] font-bold text-xl">Estimated Volume: {result.volumeKg} kg</div>
+                    <div className="text-[#fbbf24]/80 text-sm">Estimated by AI vision analysis</div>
                   </div>
                 </div>
               </div>
@@ -229,7 +232,7 @@ export default function ScanPage() {
             <div className="flex justify-center mt-4">
               <button 
                 onClick={handleFindMatches}
-                className="w-full sm:w-2/3 py-4 px-6 rounded-lg font-bold text-lg bg-[#00e5b0] text-[#070b0f] hover:scale-[1.02] shadow-[0_0_20px_rgba(0,229,176,0.2)] transition-all flex items-center justify-center gap-2"
+                className="w-full sm:w-2/3 py-4 px-6 rounded-xl font-bold text-lg btn-gradient shadow-[0_0_25px_rgba(233,30,140,0.4)] flex items-center justify-center gap-2"
               >
                 🔍 Find Matches &rarr;
               </button>
@@ -238,7 +241,7 @@ export default function ScanPage() {
             <div className="text-center">
               <button 
                 onClick={() => { setFile(null); setPreview(null); setResult(null); }}
-                className="text-gray-400 hover:text-white transition-colors underline underline-offset-4 text-sm"
+                className="text-white/50 hover:text-white transition-colors underline underline-offset-4 text-sm font-medium"
               >
                 Scan another photo
               </button>

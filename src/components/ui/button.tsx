@@ -14,19 +14,19 @@ export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElemen
 
 const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
   ({ className, variant = 'default', size = 'default', ...props }, ref) => {
-    const baseStyles = "inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-teal-accent disabled:pointer-events-none disabled:opacity-50"
+    const baseStyles = "inline-flex items-center justify-center whitespace-nowrap rounded-xl text-sm font-bold transition-all duration-200 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-magenta disabled:pointer-events-none disabled:opacity-50"
     const variants = {
-      default: "bg-surface border border-teal-accent/20 text-foreground shadow hover:bg-teal-accent/10",
-      accent: "bg-teal-accent text-background shadow hover:bg-teal-accent/90",
-      success: "bg-green-accent text-background shadow hover:bg-green-accent/90",
-      outline: "border border-teal-accent/50 bg-transparent shadow-sm hover:bg-teal-accent/10 text-teal-accent",
-      ghost: "hover:bg-accent hover:text-accent-foreground",
+      default: "bg-white/10 border border-white/15 text-white backdrop-blur-md shadow-lg hover:bg-white/15 hover:border-white/25",
+      accent: "bg-gradient-to-r from-[#e91e8c] to-[#3b82f6] text-white shadow-[0_0_24px_rgba(233,30,140,0.35)] hover:shadow-[0_0_36px_rgba(233,30,140,0.5)] hover:opacity-95 active:scale-[0.98]",
+      success: "bg-green-500/20 border border-green-500/30 text-green-300 backdrop-blur-md hover:bg-green-500/30",
+      outline: "border border-white/20 bg-white/5 text-white backdrop-blur-md hover:bg-white/10 hover:border-white/30",
+      ghost: "hover:bg-white/10 text-white/80 hover:text-white",
     }
     const sizes = {
-      default: "h-9 px-4 py-2",
-      sm: "h-8 rounded-md px-3 text-xs",
-      lg: "h-10 rounded-md px-8",
-      icon: "h-9 w-9",
+      default: "h-10 px-5 py-2",
+      sm: "h-8 rounded-lg px-3 text-xs",
+      lg: "h-12 rounded-xl px-8 text-base",
+      icon: "h-10 w-10",
     }
     return (
       <button

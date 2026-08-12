@@ -51,19 +51,24 @@ export default function ListWastePage() {
 
   return (
     <div className="flex-1 max-w-2xl mx-auto w-full p-6 py-12">
-      <Card className="border-teal-accent/30 shadow-lg shadow-teal-accent/5">
-        <CardHeader className="text-center pb-8 border-b border-white/5 mb-6">
-          <Leaf className="w-12 h-12 text-teal-accent mx-auto mb-4" />
-          <CardTitle className="text-3xl">List Your Waste</CardTitle>
-          <p className="text-muted-foreground mt-2 font-mono text-sm">Turn your byproduct into a verified resource</p>
+      <Card className="glass-card border-white/15 p-4 sm:p-8">
+        <CardHeader className="text-center pb-8 border-b border-white/10 mb-8">
+          <div className="w-16 h-16 rounded-full bg-gradient-to-r from-[#e91e8c] to-[#3b82f6] flex items-center justify-center mx-auto mb-4 shadow-[0_0_20px_rgba(233,30,140,0.4)]">
+            <Leaf className="w-8 h-8 text-white" />
+          </div>
+          <div className="flex flex-col items-center">
+            <CardTitle className="text-3xl font-sans font-bold text-white">List Your Waste</CardTitle>
+            <div className="heading-accent" />
+          </div>
+          <p className="text-white/60 mt-3 font-sans text-sm">Turn your byproduct into a verified resource</p>
         </CardHeader>
         <CardContent>
-          <form onSubmit={handleSubmit} className="space-y-6">
+          <form onSubmit={handleSubmit} className="space-y-8">
             <div className="space-y-2">
-              <label className="text-sm font-medium text-teal-accent">Factory Name</label>
+              <label className="text-xs font-bold uppercase tracking-wider text-white/70">Factory Name</label>
               <input 
                 required
-                className="w-full bg-surface border border-white/10 rounded-md p-3 text-foreground focus:outline-none focus:border-teal-accent"
+                className="glass-input text-white"
                 placeholder="e.g. Apex Manufacturing"
                 value={formData.factoryName}
                 onChange={e => setFormData({...formData, factoryName: e.target.value})}
@@ -71,30 +76,30 @@ export default function ListWastePage() {
             </div>
 
             <div className="space-y-2">
-              <label className="text-sm font-medium text-teal-accent">Waste Type</label>
+              <label className="text-xs font-bold uppercase tracking-wider text-white/70">Waste Type</label>
               <select 
                 required
-                className="w-full bg-surface border border-white/10 rounded-md p-3 text-foreground focus:outline-none focus:border-teal-accent"
+                className="glass-input text-white"
                 value={formData.waste_type}
                 onChange={e => setFormData({...formData, waste_type: e.target.value})}
               >
-                <option value="" disabled>Select material...</option>
+                <option value="" disabled className="bg-[#1a1440] text-white/60">Select material...</option>
                 {types.map(t => (
-                  <option key={t.id} value={t.name}>{t.name}</option>
+                  <option key={t.id} value={t.name} className="bg-[#1a1440] text-white">{t.name}</option>
                 ))}
               </select>
             </div>
 
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
               <div className="space-y-2">
-                <label className="text-sm font-medium text-teal-accent flex items-center gap-2">
-                  <Scale className="w-4 h-4" /> Volume (kg)
+                <label className="text-xs font-bold uppercase tracking-wider text-white/70 flex items-center gap-2">
+                  <Scale className="w-4 h-4 text-[#e91e8c]" /> Volume (kg)
                 </label>
                 <input 
                   type="number"
                   required
                   min="1"
-                  className="w-full bg-surface border border-white/10 rounded-md p-3 text-foreground focus:outline-none focus:border-teal-accent"
+                  className="glass-input text-white"
                   placeholder="e.g. 500"
                   value={formData.volume_kg}
                   onChange={e => setFormData({...formData, volume_kg: e.target.value})}
@@ -102,13 +107,13 @@ export default function ListWastePage() {
               </div>
 
               <div className="space-y-2">
-                <label className="text-sm font-medium text-teal-accent flex items-center gap-2">
-                  <MapPin className="w-4 h-4" /> Location Pincode
+                <label className="text-xs font-bold uppercase tracking-wider text-white/70 flex items-center gap-2">
+                  <MapPin className="w-4 h-4 text-[#3b82f6]" /> Location Pincode
                 </label>
                 <input 
                   required
                   pattern="[0-9]{6}"
-                  className="w-full bg-surface border border-white/10 rounded-md p-3 text-foreground focus:outline-none focus:border-teal-accent"
+                  className="glass-input text-white"
                   placeholder="e.g. 395003"
                   value={formData.pincode}
                   onChange={e => setFormData({...formData, pincode: e.target.value})}
@@ -116,20 +121,20 @@ export default function ListWastePage() {
               </div>
             </div>
 
-            <div className="space-y-2">
-              <label className="text-sm font-medium text-teal-accent flex items-center gap-2">
-                <AlertTriangle className="w-4 h-4" /> Hazard Level
+            <div className="space-y-3">
+              <label className="text-xs font-bold uppercase tracking-wider text-white/70 flex items-center gap-2">
+                <AlertTriangle className="w-4 h-4 text-[#fbbf24]" /> Hazard Level
               </label>
-              <div className="grid grid-cols-4 gap-2">
+              <div className="grid grid-cols-4 gap-3">
                 {[1, 2, 3, 4].map(level => (
                   <button
                     key={level}
                     type="button"
                     onClick={() => setFormData({...formData, hazard_level: level.toString()})}
-                    className={`p-3 rounded-md border text-center font-mono transition-all ${
+                    className={`p-3.5 rounded-xl border text-center font-sans font-bold text-sm transition-all duration-200 ${
                       formData.hazard_level === level.toString() 
-                        ? 'bg-teal-accent/20 border-teal-accent text-teal-accent' 
-                        : 'bg-surface border-white/10 hover:border-white/30 text-muted-foreground'
+                        ? 'bg-gradient-to-r from-[#e91e8c]/30 to-[#3b82f6]/30 border-[#e91e8c] text-white shadow-[0_0_15px_rgba(233,30,140,0.3)]' 
+                        : 'bg-white/5 border-white/10 hover:border-white/20 text-white/60 hover:text-white'
                     }`}
                   >
                     Class {level}
@@ -141,7 +146,7 @@ export default function ListWastePage() {
             <Button 
               type="submit" 
               variant="accent" 
-              className="w-full h-12 text-lg mt-4"
+              className="w-full h-14 text-base font-bold mt-6 shadow-[0_0_25px_rgba(233,30,140,0.4)]"
               disabled={loading}
             >
               {loading ? (

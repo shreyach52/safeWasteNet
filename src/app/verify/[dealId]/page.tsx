@@ -120,6 +120,8 @@ export default function VerifyPage() {
   const [showRejectModal, setShowRejectModal] = useState(false)
   const [inspectorVerified, setInspectorVerified] = useState(false)
   const [toastMessage, setToastMessage] = useState('')
+  // Hydration fix: defer new Date() to after mount so server/client HTML matches
+  const [mountedAt, setMountedAt] = useState('')
   const certRef = useRef<HTMLDivElement>(null)
 
   async function downloadPDF() {
@@ -141,6 +143,10 @@ export default function VerifyPage() {
     setToastMessage('Verification link copied!')
     setTimeout(() => setToastMessage(''), 3000)
   }
+
+  useEffect(() => {
+    setMountedAt(new Date().toISOString())
+  }, [])
 
   useEffect(() => {
     // Load deal from sessionStorage
@@ -226,7 +232,7 @@ export default function VerifyPage() {
   }
 
   if (!deal) return (
-    <div style={{ minHeight:'100vh', background:'#070b0f', display:'flex', alignItems:'center', justifyContent:'center', color:'#64748b' }}>
+    <div style={{ minHeight:'100vh', display:'flex', alignItems:'center', justifyContent:'center', color:'rgba(255,255,255,0.5)' }}>
       Loading deal...
     </div>
   )
@@ -236,19 +242,19 @@ export default function VerifyPage() {
   const checkedCount = checklist.filter(c => c.checked).length
 
   return (
-    <div style={{ minHeight:'100vh', background:'#070b0f', paddingBottom:60 }}>
+    <div style={{ minHeight:'100vh', paddingBottom:60 }}>
 
       {/* Header */}
-      <div style={{ padding:'16px 24px', borderBottom:'1px solid #1a2530', display:'flex', justifyContent:'space-between', alignItems:'center', flexWrap:'wrap', gap:12 }}>
+      <div style={{ padding:'16px 24px', borderBottom:'1px solid rgba(255,255,255,0.1)', background:'rgba(255,255,255,0.04)', backdropFilter:'blur(16px)', display:'flex', justifyContent:'space-between', alignItems:'center', flexWrap:'wrap', gap:12 }}>
         <div style={{ display:'flex', alignItems:'center', gap:12 }}>
-          <button onClick={() => router.push('/dashboard')} style={{ background:'none', border:'none', color:'#64748b', cursor:'pointer', fontSize:20 }}>←</button>
-          <span style={{ color:'#00e5b0', fontWeight:800, fontSize:18 }}>🛡️ Deal Verification</span>
+          <button onClick={() => router.push('/dashboard')} style={{ background:'none', border:'none', color:'rgba(255,255,255,0.6)', cursor:'pointer', fontSize:20 }}>←</button>
+          <span style={{ color:'#00e5b0', fontWeight:800, fontSize:18, fontFamily:'Space Grotesk, sans-serif' }}>🛡️ Deal Verification</span>
         </div>
         <div style={{ display:'flex', gap:8 }}>
-          <button onClick={() => setView('factory')} style={{ background: view==='factory' ? '#00e5b0' : '#111820', color: view==='factory' ? '#070b0f' : '#64748b', border:'1px solid #1a2530', padding:'7px 16px', borderRadius:8, cursor:'pointer', fontWeight:700, fontSize:13 }}>
+          <button onClick={() => setView('factory')} style={{ background: view==='factory' ? 'linear-gradient(90deg,#e91e8c,#3b82f6)' : 'rgba(255,255,255,0.06)', color:'#ffffff', border: view==='factory' ? 'none' : '1px solid rgba(255,255,255,0.12)', padding:'7px 16px', borderRadius:10, cursor:'pointer', fontWeight:700, fontSize:13, boxShadow: view==='factory' ? '0 0 16px rgba(233,30,140,0.35)' : 'none' }}>
             🏭 Factory View
           </button>
-          <button onClick={() => setView('inspector')} style={{ background: view==='inspector' ? '#a78bfa' : '#111820', color: view==='inspector' ? '#070b0f' : '#64748b', border:'1px solid #1a2530', padding:'7px 16px', borderRadius:8, cursor:'pointer', fontWeight:700, fontSize:13 }}>
+          <button onClick={() => setView('inspector')} style={{ background: view==='inspector' ? 'rgba(167,139,250,0.25)' : 'rgba(255,255,255,0.06)', color: view==='inspector' ? '#a78bfa' : 'rgba(255,255,255,0.7)', border: view==='inspector' ? '1px solid #a78bfa' : '1px solid rgba(255,255,255,0.12)', padding:'7px 16px', borderRadius:10, cursor:'pointer', fontWeight:700, fontSize:13 }}>
             👷 Inspector View
           </button>
         </div>
@@ -259,8 +265,8 @@ export default function VerifyPage() {
         {/* Deal ID + Status */}
         <div style={{ display:'flex', justifyContent:'space-between', alignItems:'flex-start', marginBottom:8, flexWrap:'wrap', gap:8 }}>
           <div>
-            <div style={{ fontSize:12, color:'#64748b', marginBottom:4 }}>DEAL ID</div>
-            <div style={{ fontWeight:800, fontSize:18, color:'#e2e8f0', fontFamily:'monospace' }}>{dealId}</div>
+            <div style={{ fontSize:12, color:'rgba(255,255,255,0.5)', marginBottom:4 }}>DEAL ID</div>
+            <div style={{ fontWeight:800, fontSize:18, color:'#ffffff', fontFamily:'Space Grotesk, monospace' }}>{dealId}</div>
           </div>
           <StatusBadge status={deal.status} />
         </div>
@@ -269,19 +275,19 @@ export default function VerifyPage() {
         {deal.status !== 'rejected' && <Timeline status={deal.status} />}
 
         {/* Deal Summary Card */}
-        <div style={{ background:'#0d1318', border:'1px solid #1a2530', borderRadius:14, padding:20, marginBottom:20 }}>
-          <div style={{ fontSize:11, color:'#00e5b0', fontWeight:700, marginBottom:12, letterSpacing:1 }}>DEAL SUMMARY</div>
+        <div style={{ background:'rgba(255,255,255,0.06)', border:'1px solid rgba(255,255,255,0.12)', borderRadius:20, padding:22, marginBottom:20, backdropFilter:'blur(16px)', boxShadow:'0 4px 24px rgba(0,0,0,0.3)' }}>
+          <div style={{ fontSize:11, color:'#00e5b0', fontWeight:800, marginBottom:12, letterSpacing:1 }}>DEAL SUMMARY</div>
           <div style={{ display:'grid', gridTemplateColumns:'1fr auto 1fr', gap:12, alignItems:'center', marginBottom:16 }}>
-            <div style={{ background:'#111820', borderRadius:10, padding:'12px 14px' }}>
-              <div style={{ fontSize:10, color:'#64748b', marginBottom:4 }}>PRODUCER</div>
-              <div style={{ fontWeight:700, fontSize:14 }}>{deal.producerFactory}</div>
-              <div style={{ fontSize:12, color:'#64748b' }}>{deal.producerCity}</div>
+            <div style={{ background:'rgba(255,255,255,0.06)', borderRadius:14, padding:'12px 14px', border:'1px solid rgba(255,255,255,0.1)' }}>
+              <div style={{ fontSize:10, color:'rgba(255,255,255,0.5)', marginBottom:4, fontWeight:700, textTransform:'uppercase', letterSpacing:0.5 }}>PRODUCER</div>
+              <div style={{ fontWeight:700, fontSize:14, color:'#ffffff' }}>{deal.producerFactory}</div>
+              <div style={{ fontSize:12, color:'rgba(255,255,255,0.5)' }}>{deal.producerCity}</div>
             </div>
             <div style={{ fontSize:20, textAlign:'center' }}>🚛</div>
-            <div style={{ background:'#111820', borderRadius:10, padding:'12px 14px' }}>
-              <div style={{ fontSize:10, color:'#64748b', marginBottom:4 }}>RECEIVER</div>
-              <div style={{ fontWeight:700, fontSize:14 }}>{deal.receiverFactory}</div>
-              <div style={{ fontSize:12, color:'#64748b' }}>{deal.receiverCity}</div>
+            <div style={{ background:'rgba(255,255,255,0.06)', borderRadius:14, padding:'12px 14px', border:'1px solid rgba(255,255,255,0.1)' }}>
+              <div style={{ fontSize:10, color:'rgba(255,255,255,0.5)', marginBottom:4, fontWeight:700, textTransform:'uppercase', letterSpacing:0.5 }}>RECEIVER</div>
+              <div style={{ fontWeight:700, fontSize:14, color:'#ffffff' }}>{deal.receiverFactory}</div>
+              <div style={{ fontSize:12, color:'rgba(255,255,255,0.5)' }}>{deal.receiverCity}</div>
             </div>
           </div>
           <div style={{ display:'grid', gridTemplateColumns:'repeat(3,1fr)', gap:10 }}>
@@ -290,9 +296,9 @@ export default function VerifyPage() {
               { label:'Quantity', val:`${deal.quantityKg} kg`, color:'#a78bfa' },
               { label:'Symbiosis Score', val:`${deal.symbiosisScore}/100`, color:'#4ade80' },
             ].map(s => (
-              <div key={s.label} style={{ background:'#111820', borderRadius:8, padding:'10px 12px', textAlign:'center' }}>
+              <div key={s.label} style={{ background:'rgba(255,255,255,0.06)', borderRadius:12, padding:'10px 12px', textAlign:'center', border:'1px solid rgba(255,255,255,0.08)' }}>
                 <div style={{ fontWeight:800, color:s.color, fontSize:14 }}>{s.val}</div>
-                <div style={{ fontSize:10, color:'#64748b', marginTop:3 }}>{s.label}</div>
+                <div style={{ fontSize:10, color:'rgba(255,255,255,0.5)', marginTop:3 }}>{s.label}</div>
               </div>
             ))}
           </div>
@@ -303,30 +309,30 @@ export default function VerifyPage() {
           <div style={{ display:'flex', flexDirection:'column', gap:16 }}>
 
             {/* Inspector Code Box */}
-            <div style={{ background:'#0d1318', border:'1px solid #fbbf24', borderRadius:14, padding:20 }}>
-              <div style={{ fontSize:11, color:'#fbbf24', fontWeight:700, marginBottom:8, letterSpacing:1 }}>🔑 INSPECTOR ACCESS CODE</div>
+            <div style={{ background:'rgba(255,255,255,0.06)', border:'1px solid rgba(251,191,36,0.4)', borderRadius:20, padding:22, backdropFilter:'blur(16px)', boxShadow:'0 4px 20px rgba(0,0,0,0.3)' }}>
+              <div style={{ fontSize:11, color:'#fbbf24', fontWeight:800, marginBottom:8, letterSpacing:1 }}>🔑 INSPECTOR ACCESS CODE</div>
               <div style={{ fontFamily:'monospace', fontSize:28, fontWeight:900, color:'#fbbf24', letterSpacing:6, marginBottom:8 }}>
                 {deal.inspectorCode}
               </div>
-              <div style={{ fontSize:12, color:'#64748b' }}>Share this code with your assigned field inspector. They use this to access the verification checklist on-site.</div>
+              <div style={{ fontSize:12, color:'rgba(255,255,255,0.5)' }}>Share this code with your assigned field inspector. They use this to access the verification checklist on-site.</div>
             </div>
 
             {/* Status Actions */}
             {deal.status === 'inspector_assigned' && (
-              <div style={{ background:'#0d1318', border:'1px solid #38bdf8', borderRadius:14, padding:20 }}>
+              <div style={{ background:'rgba(255,255,255,0.06)', border:'1px solid rgba(56,189,248,0.4)', borderRadius:20, padding:22, backdropFilter:'blur(16px)' }}>
                 <div style={{ fontSize:13, color:'#38bdf8', fontWeight:700, marginBottom:12 }}>🚛 Mark Shipment In Transit</div>
-                <div style={{ fontSize:12, color:'#64748b', marginBottom:12 }}>Once the waste has been loaded and vehicle has departed, mark it as in transit.</div>
-                <button onClick={() => updateStatus('in_transit')} style={{ background:'#38bdf8', color:'#070b0f', border:'none', padding:'10px 24px', borderRadius:8, fontWeight:800, cursor:'pointer', fontSize:13 }}>
+                <div style={{ fontSize:12, color:'rgba(255,255,255,0.5)', marginBottom:12 }}>Once the waste has been loaded and vehicle has departed, mark it as in transit.</div>
+                <button onClick={() => updateStatus('in_transit')} style={{ background:'linear-gradient(90deg,#38bdf8,#3b82f6)', color:'#ffffff', border:'none', padding:'10px 24px', borderRadius:10, fontWeight:800, cursor:'pointer', fontSize:13, boxShadow:'0 0 16px rgba(56,189,248,0.3)' }}>
                   Mark as In Transit 🚛
                 </button>
               </div>
             )}
 
             {deal.status === 'in_transit' && (
-              <div style={{ background:'#0d1318', border:'1px solid #00e5b0', borderRadius:14, padding:20 }}>
+              <div style={{ background:'rgba(255,255,255,0.06)', border:'1px solid rgba(0,229,176,0.4)', borderRadius:20, padding:22, backdropFilter:'blur(16px)' }}>
                 <div style={{ fontSize:13, color:'#00e5b0', fontWeight:700, marginBottom:12 }}>📦 Confirm Delivery</div>
-                <div style={{ fontSize:12, color:'#64748b', marginBottom:12 }}>Confirm the shipment has arrived at the receiver facility.</div>
-                <button onClick={() => updateStatus('delivered')} style={{ background:'#00e5b0', color:'#070b0f', border:'none', padding:'10px 24px', borderRadius:8, fontWeight:800, cursor:'pointer', fontSize:13 }}>
+                <div style={{ fontSize:12, color:'rgba(255,255,255,0.5)', marginBottom:12 }}>Confirm the shipment has arrived at the receiver facility.</div>
+                <button onClick={() => updateStatus('delivered')} style={{ background:'linear-gradient(90deg,#00e5b0,#4ade80)', color:'#0d1318', border:'none', padding:'10px 24px', borderRadius:10, fontWeight:800, cursor:'pointer', fontSize:13, boxShadow:'0 0 16px rgba(0,229,176,0.3)' }}>
                   Confirm Delivered 📦
                 </button>
               </div>
@@ -334,11 +340,11 @@ export default function VerifyPage() {
 
             {/* Verified State */}
             {deal.status === 'verified' && (
-              <div style={{ background:'rgba(74,222,128,0.08)', border:'1px solid #4ade80', borderRadius:14, padding:24, textAlign:'center' }}>
+              <div style={{ background:'rgba(74,222,128,0.06)', border:'1px solid rgba(74,222,128,0.4)', borderRadius:20, padding:24, textAlign:'center', backdropFilter:'blur(16px)' }}>
                 <div style={{ fontSize:48, marginBottom:8 }}>✅</div>
-                <div style={{ fontSize:20, fontWeight:900, color:'#4ade80', marginBottom:4 }}>Deal Fully Verified!</div>
-                <div style={{ fontSize:13, color:'#64748b', marginBottom:16 }}>Inspector has completed on-site verification. Certificate is now final.</div>
-                <button onClick={() => router.push('/certificate')} style={{ background:'#4ade80', color:'#070b0f', border:'none', padding:'10px 24px', borderRadius:8, fontWeight:800, cursor:'pointer' }}>
+                <div style={{ fontSize:20, fontWeight:800, color:'#4ade80', marginBottom:4, fontFamily:'Space Grotesk, sans-serif' }}>Deal Fully Verified!</div>
+                <div style={{ fontSize:13, color:'rgba(255,255,255,0.5)', marginBottom:16 }}>Inspector has completed on-site verification. Certificate is now final.</div>
+                <button onClick={() => router.push('/certificate')} style={{ background:'linear-gradient(90deg,#4ade80,#00e5b0)', color:'#0d1318', border:'none', padding:'10px 24px', borderRadius:10, fontWeight:800, cursor:'pointer', boxShadow:'0 0 16px rgba(74,222,128,0.3)' }}>
                   View Final Certificate →
                 </button>
               </div>
@@ -346,11 +352,11 @@ export default function VerifyPage() {
 
             {/* Rejected State */}
             {deal.status === 'rejected' && (
-              <div style={{ background:'rgba(251,113,133,0.08)', border:'1px solid #fb7185', borderRadius:14, padding:24 }}>
-                <div style={{ fontSize:20, fontWeight:900, color:'#fb7185', marginBottom:8 }}>❌ Deal Rejected</div>
-                <div style={{ fontSize:13, color:'#64748b', marginBottom:8 }}>Reason:</div>
-                <div style={{ fontSize:14, color:'#e2e8f0', background:'#111820', borderRadius:8, padding:'10px 14px' }}>{deal.rejectionReason}</div>
-                <button onClick={() => router.push('/submit')} style={{ background:'#fb7185', color:'#070b0f', border:'none', padding:'10px 24px', borderRadius:8, fontWeight:800, cursor:'pointer', marginTop:16 }}>
+              <div style={{ background:'rgba(251,113,133,0.06)', border:'1px solid rgba(251,113,133,0.4)', borderRadius:20, padding:24, backdropFilter:'blur(16px)' }}>
+                <div style={{ fontSize:20, fontWeight:800, color:'#fb7185', marginBottom:8, fontFamily:'Space Grotesk, sans-serif' }}>❌ Deal Rejected</div>
+                <div style={{ fontSize:13, color:'rgba(255,255,255,0.5)', marginBottom:8 }}>Reason:</div>
+                <div style={{ fontSize:14, color:'rgba(255,255,255,0.9)', background:'rgba(255,255,255,0.06)', borderRadius:12, padding:'10px 14px', border:'1px solid rgba(255,255,255,0.1)' }}>{deal.rejectionReason}</div>
+                <button onClick={() => router.push('/list-waste')} style={{ background:'linear-gradient(90deg,#e91e8c,#3b82f6)', color:'#ffffff', border:'none', padding:'10px 24px', borderRadius:10, fontWeight:800, cursor:'pointer', marginTop:16, boxShadow:'0 0 16px rgba(233,30,140,0.3)' }}>
                   Submit New Listing →
                 </button>
               </div>
@@ -364,17 +370,17 @@ export default function VerifyPage() {
 
             {/* Code Entry */}
             {!inspectorVerified && deal.status === 'pending_verification' && (
-              <div style={{ background:'#0d1318', border:'1px solid #a78bfa', borderRadius:14, padding:24 }}>
-                <div style={{ fontSize:13, color:'#a78bfa', fontWeight:700, marginBottom:16 }}>👷 Inspector Login</div>
-                <div style={{ fontSize:12, color:'#64748b', marginBottom:12 }}>Enter the 10-digit inspector code provided by the factory manager to access the verification checklist.</div>
+              <div style={{ background:'rgba(255,255,255,0.06)', border:'1px solid rgba(167,139,250,0.4)', borderRadius:20, padding:24, backdropFilter:'blur(16px)' }}>
+                <div style={{ fontSize:13, color:'#a78bfa', fontWeight:700, marginBottom:16, fontFamily:'Space Grotesk, sans-serif' }}>👷 Inspector Login</div>
+                <div style={{ fontSize:12, color:'rgba(255,255,255,0.5)', marginBottom:12 }}>Enter the 10-digit inspector code provided by the factory manager to access the verification checklist.</div>
                 <div style={{ display:'flex', gap:10 }}>
                   <input
                     value={inspectorCode}
                     onChange={e => setInspectorCode(e.target.value.toUpperCase())}
                     placeholder="Enter inspector code..."
-                    style={{ flex:1, background:'#111820', border:'1px solid #1a2530', borderRadius:8, padding:'10px 14px', color:'#e2e8f0', fontSize:14, outline:'none', fontFamily:'monospace', letterSpacing:2 }}
+                    style={{ flex:1, background:'rgba(255,255,255,0.06)', border:'1px solid rgba(255,255,255,0.12)', borderRadius:10, padding:'10px 14px', color:'#ffffff', fontSize:14, outline:'none', fontFamily:'monospace', letterSpacing:2, backdropFilter:'blur(8px)' }}
                   />
-                  <button onClick={verifyInspectorCode} style={{ background:'#a78bfa', color:'#070b0f', border:'none', padding:'10px 20px', borderRadius:8, fontWeight:800, cursor:'pointer' }}>
+                  <button onClick={verifyInspectorCode} style={{ background:'linear-gradient(90deg,#a78bfa,#7c3aed)', color:'#ffffff', border:'none', padding:'10px 20px', borderRadius:10, fontWeight:800, cursor:'pointer', boxShadow:'0 0 16px rgba(167,139,250,0.3)' }}>
                     Verify
                   </button>
                 </div>
@@ -384,44 +390,44 @@ export default function VerifyPage() {
 
             {/* Checklist */}
             {(inspectorVerified || deal.status !== 'pending_verification') && deal.status !== 'verified' && deal.status !== 'rejected' && (
-              <div style={{ background:'#0d1318', border:'1px solid #1a2530', borderRadius:14, padding:20 }}>
+              <div style={{ background:'rgba(255,255,255,0.06)', border:'1px solid rgba(255,255,255,0.12)', borderRadius:20, padding:22, backdropFilter:'blur(16px)', boxShadow:'0 4px 24px rgba(0,0,0,0.3)' }}>
                 <div style={{ display:'flex', justifyContent:'space-between', alignItems:'center', marginBottom:16 }}>
-                  <div style={{ fontSize:13, color:'#00e5b0', fontWeight:700 }}>📋 On-Site Verification Checklist</div>
-                  <div style={{ fontSize:12, color:'#64748b' }}>{checkedCount}/{checklist.length} completed</div>
+                  <div style={{ fontSize:13, color:'#00e5b0', fontWeight:800, fontFamily:'Space Grotesk, sans-serif' }}>📋 On-Site Verification Checklist</div>
+                  <div style={{ fontSize:12, color:'rgba(255,255,255,0.5)', fontWeight:600 }}>{checkedCount}/{checklist.length} completed</div>
                 </div>
 
                 {/* Progress bar */}
-                <div style={{ background:'#111820', borderRadius:4, height:6, marginBottom:16, overflow:'hidden' }}>
-                  <div style={{ height:'100%', borderRadius:4, background: criticalChecked ? '#4ade80' : '#fbbf24', width:`${(checkedCount/checklist.length)*100}%`, transition:'width 0.3s' }} />
+                <div style={{ background:'rgba(255,255,255,0.08)', borderRadius:6, height:8, marginBottom:16, overflow:'hidden' }}>
+                  <div style={{ height:'100%', borderRadius:6, background: criticalChecked ? 'linear-gradient(90deg,#4ade80,#00e5b0)' : 'linear-gradient(90deg,#fbbf24,#e91e8c)', width:`${(checkedCount/checklist.length)*100}%`, transition:'width 0.3s' }} />
                 </div>
 
                 {/* Critical checks */}
-                <div style={{ fontSize:11, color:'#fb7185', fontWeight:700, marginBottom:8, letterSpacing:1 }}>⚠️ CRITICAL CHECKS (must complete)</div>
+                <div style={{ fontSize:11, color:'#fb7185', fontWeight:800, marginBottom:8, letterSpacing:1 }}>⚠️ CRITICAL CHECKS (must complete)</div>
                 {checklist.filter(c => c.critical).map(item => (
-                  <label key={item.id} style={{ display:'flex', alignItems:'flex-start', gap:12, padding:'10px 12px', background: item.checked ? 'rgba(74,222,128,0.05)' : '#111820', borderRadius:8, marginBottom:6, cursor:'pointer', border:`1px solid ${item.checked ? 'rgba(74,222,128,0.3)' : '#1a2530'}` }}>
+                  <label key={item.id} style={{ display:'flex', alignItems:'flex-start', gap:12, padding:'10px 12px', background: item.checked ? 'rgba(74,222,128,0.08)' : 'rgba(255,255,255,0.04)', borderRadius:12, marginBottom:6, cursor:'pointer', border:`1px solid ${item.checked ? 'rgba(74,222,128,0.35)' : 'rgba(255,255,255,0.08)'}` }}>
                     <input type="checkbox" checked={item.checked} onChange={() => toggleCheck(item.id)} style={{ accentColor:'#4ade80', width:16, height:16, flexShrink:0, marginTop:2 }} />
-                    <span style={{ fontSize:13, color: item.checked ? '#4ade80' : '#e2e8f0', lineHeight:1.5 }}>{item.label}</span>
+                    <span style={{ fontSize:13, color: item.checked ? '#4ade80' : 'rgba(255,255,255,0.9)', lineHeight:1.5 }}>{item.label}</span>
                   </label>
                 ))}
 
                 {/* Standard checks */}
-                <div style={{ fontSize:11, color:'#64748b', fontWeight:700, marginBottom:8, marginTop:16, letterSpacing:1 }}>STANDARD CHECKS</div>
+                <div style={{ fontSize:11, color:'rgba(255,255,255,0.5)', fontWeight:800, marginBottom:8, marginTop:16, letterSpacing:1 }}>STANDARD CHECKS</div>
                 {checklist.filter(c => !c.critical).map(item => (
-                  <label key={item.id} style={{ display:'flex', alignItems:'flex-start', gap:12, padding:'10px 12px', background: item.checked ? 'rgba(0,229,176,0.05)' : '#111820', borderRadius:8, marginBottom:6, cursor:'pointer', border:`1px solid ${item.checked ? 'rgba(0,229,176,0.3)' : '#1a2530'}` }}>
+                  <label key={item.id} style={{ display:'flex', alignItems:'flex-start', gap:12, padding:'10px 12px', background: item.checked ? 'rgba(0,229,176,0.06)' : 'rgba(255,255,255,0.04)', borderRadius:12, marginBottom:6, cursor:'pointer', border:`1px solid ${item.checked ? 'rgba(0,229,176,0.35)' : 'rgba(255,255,255,0.08)'}` }}>
                     <input type="checkbox" checked={item.checked} onChange={() => toggleCheck(item.id)} style={{ accentColor:'#00e5b0', width:16, height:16, flexShrink:0, marginTop:2 }} />
-                    <span style={{ fontSize:13, color: item.checked ? '#00e5b0' : '#e2e8f0', lineHeight:1.5 }}>{item.label}</span>
+                    <span style={{ fontSize:13, color: item.checked ? '#00e5b0' : 'rgba(255,255,255,0.9)', lineHeight:1.5 }}>{item.label}</span>
                   </label>
                 ))}
 
                 {/* Inspector notes */}
                 <div style={{ marginTop:16 }}>
-                  <div style={{ fontSize:11, color:'#64748b', fontWeight:700, marginBottom:8, letterSpacing:1 }}>INSPECTOR NOTES (optional)</div>
+                  <div style={{ fontSize:11, color:'rgba(255,255,255,0.5)', fontWeight:800, marginBottom:8, letterSpacing:1 }}>INSPECTOR NOTES (optional)</div>
                   <textarea
                     value={notes}
                     onChange={e => setNotes(e.target.value)}
                     placeholder="Add any observations, discrepancies, or special notes..."
                     rows={3}
-                    style={{ width:'100%', background:'#111820', border:'1px solid #1a2530', borderRadius:8, padding:'10px 12px', color:'#e2e8f0', fontSize:13, outline:'none', resize:'vertical', fontFamily:'inherit', boxSizing:'border-box' }}
+                    style={{ width:'100%', background:'rgba(255,255,255,0.06)', border:'1px solid rgba(255,255,255,0.12)', borderRadius:12, padding:'10px 12px', color:'rgba(255,255,255,0.9)', fontSize:13, outline:'none', resize:'vertical', fontFamily:'inherit', boxSizing:'border-box', backdropFilter:'blur(8px)' }}
                   />
                 </div>
 
@@ -430,13 +436,13 @@ export default function VerifyPage() {
                   <button
                     onClick={handleApprove}
                     disabled={!criticalChecked || submitting}
-                    style={{ flex:1, background: criticalChecked && !submitting ? '#4ade80' : '#111820', color: criticalChecked && !submitting ? '#070b0f' : '#64748b', border:'none', padding:'12px', borderRadius:10, fontWeight:800, cursor: criticalChecked && !submitting ? 'pointer' : 'not-allowed', fontSize:14, transition:'all 0.2s' }}
+                    style={{ flex:1, background: criticalChecked && !submitting ? 'linear-gradient(90deg,#4ade80,#00e5b0)' : 'rgba(255,255,255,0.06)', color: criticalChecked && !submitting ? '#0d1318' : 'rgba(255,255,255,0.3)', border:'none', padding:'12px', borderRadius:12, fontWeight:800, cursor: criticalChecked && !submitting ? 'pointer' : 'not-allowed', fontSize:14, transition:'all 0.2s', boxShadow: criticalChecked && !submitting ? '0 0 16px rgba(74,222,128,0.3)' : 'none' }}
                   >
                     {submitting ? '⏳ Submitting...' : `✅ Approve & Verify${!criticalChecked ? ' (complete critical checks)' : ''}`}
                   </button>
                   <button
                     onClick={() => setShowRejectModal(true)}
-                    style={{ background:'rgba(251,113,133,0.1)', color:'#fb7185', border:'1px solid #fb7185', padding:'12px 20px', borderRadius:10, fontWeight:800, cursor:'pointer', fontSize:14 }}
+                    style={{ background:'rgba(251,113,133,0.1)', color:'#fb7185', border:'1px solid rgba(251,113,133,0.4)', padding:'12px 20px', borderRadius:12, fontWeight:800, cursor:'pointer', fontSize:14 }}
                   >
                     ❌ Reject
                   </button>
@@ -446,10 +452,10 @@ export default function VerifyPage() {
 
             {/* Verified by inspector */}
             {deal.status === 'verified' && (
-              <div style={{ background:'rgba(74,222,128,0.08)', border:'1px solid #4ade80', borderRadius:14, padding:24, textAlign:'center' }}>
+              <div style={{ background:'rgba(74,222,128,0.06)', border:'1px solid rgba(74,222,128,0.4)', borderRadius:20, padding:24, textAlign:'center', backdropFilter:'blur(16px)' }}>
                 <div style={{ fontSize:48, marginBottom:8 }}>🛡️</div>
-                <div style={{ fontSize:20, fontWeight:900, color:'#4ade80', marginBottom:4 }}>Verification Complete</div>
-                <div style={{ fontSize:13, color:'#64748b' }}>You have successfully verified this deal on-site. The certificate is now final and legally valid.</div>
+                <div style={{ fontSize:20, fontWeight:800, color:'#4ade80', marginBottom:4, fontFamily:'Space Grotesk, sans-serif' }}>Verification Complete</div>
+                <div style={{ fontSize:13, color:'rgba(255,255,255,0.5)' }}>You have successfully verified this deal on-site. The certificate is now final and legally valid.</div>
               </div>
             )}
           </div>
@@ -457,7 +463,7 @@ export default function VerifyPage() {
 
         {/* ══ CERTIFICATE SECTION ══ */}
         {deal.status === 'verified' ? (
-          <div ref={certRef} style={{ background:'#0d1318', border:'2px solid #00e5b0', borderRadius:16, padding:24, marginTop:32, boxShadow:'0 0 20px rgba(0,229,176,0.1)', position:'relative', overflow:'hidden', animation:'fadeIn 0.5s ease-out' }}>
+          <div ref={certRef} style={{ background:'rgba(255,255,255,0.06)', border:'2px solid rgba(0,229,176,0.5)', borderRadius:24, padding:28, marginTop:32, boxShadow:'0 0 32px rgba(0,229,176,0.15)', position:'relative', overflow:'hidden', backdropFilter:'blur(16px)' }}>
             {/* Watermark */}
             <div style={{ position:'absolute', top:'50%', left:'50%', transform:'translate(-50%, -50%) rotate(-30deg)', fontSize:60, fontWeight:900, color:'rgba(0,229,176,0.03)', whiteSpace:'nowrap', pointerEvents:'none' }}>
               VERIFIED & SEALED
@@ -469,7 +475,7 @@ export default function VerifyPage() {
               <div style={{ fontSize:12, color:'#00e5b0', marginTop:4 }}>Digitally Sealed · Inspector Verified · CPCB Compliant</div>
               <div style={{ display:'flex', justifyContent:'center', gap:16, marginTop:12, fontSize:12 }}>
                 <span style={{ color:'#64748b' }}>ID: <span style={{ color:'#e2e8f0', fontFamily:'Space Mono, monospace' }}>WEX-{dealId}</span></span>
-                <span style={{ color:'#64748b' }}>Date: <span style={{ color:'#e2e8f0', fontFamily:'Space Mono, monospace' }}>{new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' })}</span></span>
+                <span style={{ color:'#64748b' }}>Date: <span style={{ color:'#e2e8f0', fontFamily:'Space Mono, monospace' }}>{mountedAt ? new Date(mountedAt).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' }) : ''}</span></span>
               </div>
               <div style={{ marginTop:12 }}>
                 <span style={{ background:'rgba(0,229,176,0.1)', color:'#00e5b0', padding:'4px 12px', borderRadius:20, fontSize:11, fontWeight:800 }}>✅ YES — Verified On-Site</span>
@@ -480,7 +486,7 @@ export default function VerifyPage() {
             {/* Content Grid */}
             <div style={{ display:'flex', gap:24, flexWrap:'wrap' }}>
               {/* QR Code */}
-              <div style={{ flex:'none', background:'#111820', border:'1px solid #00e5b0', borderRadius:14, padding:16, display:'flex', flexDirection:'column', alignItems:'center', justifyContent:'center', boxShadow:'0 0 10px rgba(0,229,176,0.2)' }}>
+              <div style={{ flex:'none', background:'rgba(255,255,255,0.06)', border:'1px solid rgba(0,229,176,0.4)', borderRadius:20, padding:18, display:'flex', flexDirection:'column', alignItems:'center', justifyContent:'center', boxShadow:'0 0 16px rgba(0,229,176,0.2)', backdropFilter:'blur(16px)' }}>
                 <QRCodeSVG
                   value={JSON.stringify({
                     certificate_id: `WEX-${dealId}`,
@@ -490,7 +496,7 @@ export default function VerifyPage() {
                     quantity_kg: deal.quantityKg,
                     symbiosis_score: deal.symbiosisScore,
                     inspector_verified: true,
-                    verified_at: new Date().toISOString(),
+                    verified_at: mountedAt,
                     verify_url: `https://wasteexchange.vercel.app/verify/${dealId}`
                   })}
                   size={180}
@@ -502,40 +508,40 @@ export default function VerifyPage() {
               </div>
 
               {/* Data Grid */}
-              <div style={{ flex:1, display:'grid', gridTemplateColumns:'1fr 1fr', gap:16, fontFamily:'Space Mono, monospace' }}>
-                <div style={{ background:'#111820', borderRadius:10, padding:16 }}>
-                  <div style={{ fontSize:10, color:'#64748b', marginBottom:4 }}>Waste Type</div>
-                  <div style={{ fontSize:14, color:'#e2e8f0', marginBottom:12, fontWeight:700 }}>{deal.wasteType}</div>
-                  <div style={{ fontSize:10, color:'#64748b', marginBottom:4 }}>Quantity</div>
-                  <div style={{ fontSize:14, color:'#e2e8f0', marginBottom:12, fontWeight:700 }}>{deal.quantityKg} kg</div>
-                  <div style={{ fontSize:10, color:'#64748b', marginBottom:4 }}>Symbiosis Score</div>
-                  <div style={{ fontSize:14, color:'#e2e8f0', marginBottom:12, fontWeight:700 }}>{deal.symbiosisScore}/100</div>
-                  <div style={{ fontSize:10, color:'#64748b', marginBottom:4 }}>Hazard Class</div>
-                  <div style={{ fontSize:14, color:'#e2e8f0', marginBottom:12, fontWeight:700 }}>Non-Hazardous</div>
-                  <div style={{ fontSize:10, color:'#64748b', marginBottom:4 }}>Chemical Status</div>
+              <div style={{ flex:1, display:'grid', gridTemplateColumns:'1fr 1fr', gap:16 }}>
+                <div style={{ background:'rgba(255,255,255,0.06)', borderRadius:14, padding:16, border:'1px solid rgba(255,255,255,0.1)' }}>
+                  <div style={{ fontSize:10, color:'rgba(255,255,255,0.5)', marginBottom:4, fontWeight:700, textTransform:'uppercase' }}>Waste Type</div>
+                  <div style={{ fontSize:14, color:'rgba(255,255,255,0.9)', marginBottom:12, fontWeight:700 }}>{deal.wasteType}</div>
+                  <div style={{ fontSize:10, color:'rgba(255,255,255,0.5)', marginBottom:4, fontWeight:700, textTransform:'uppercase' }}>Quantity</div>
+                  <div style={{ fontSize:14, color:'rgba(255,255,255,0.9)', marginBottom:12, fontWeight:700 }}>{deal.quantityKg} kg</div>
+                  <div style={{ fontSize:10, color:'rgba(255,255,255,0.5)', marginBottom:4, fontWeight:700, textTransform:'uppercase' }}>Symbiosis Score</div>
+                  <div style={{ fontSize:14, color:'rgba(255,255,255,0.9)', marginBottom:12, fontWeight:700 }}>{deal.symbiosisScore}/100</div>
+                  <div style={{ fontSize:10, color:'rgba(255,255,255,0.5)', marginBottom:4, fontWeight:700, textTransform:'uppercase' }}>Hazard Class</div>
+                  <div style={{ fontSize:14, color:'rgba(255,255,255,0.9)', marginBottom:12, fontWeight:700 }}>Non-Hazardous</div>
+                  <div style={{ fontSize:10, color:'rgba(255,255,255,0.5)', marginBottom:4, fontWeight:700, textTransform:'uppercase' }}>Chemical Status</div>
                   <div style={{ fontSize:14, color:'#4ade80', fontWeight:700 }}>✅ ChemSafe Verified</div>
                 </div>
-                <div style={{ background:'#111820', borderRadius:10, padding:16 }}>
-                  <div style={{ fontSize:10, color:'#64748b', marginBottom:4 }}>CO₂ Saved</div>
-                  <div style={{ fontSize:14, color:'#e2e8f0', marginBottom:12, fontWeight:700 }}>{(deal.quantityKg * 2.5).toLocaleString()} kg</div>
-                  <div style={{ fontSize:10, color:'#64748b', marginBottom:4 }}>Carbon Credit</div>
-                  <div style={{ fontSize:14, color:'#e2e8f0', marginBottom:12, fontWeight:700 }}>₹{Math.round(deal.quantityKg * 2.5 * 0.85).toLocaleString()}</div>
-                  <div style={{ fontSize:10, color:'#64748b', marginBottom:4 }}>Transaction Ref</div>
-                  <div style={{ fontSize:14, color:'#e2e8f0', marginBottom:12, fontWeight:700 }}>TXN-{dealId.slice(0,6).toUpperCase()}</div>
-                  <div style={{ fontSize:10, color:'#64748b', marginBottom:4 }}>Net Payable</div>
-                  <div style={{ fontSize:14, color:'#e2e8f0', marginBottom:12, fontWeight:700 }}>₹{deal.inrValue.toLocaleString()}</div>
-                  <div style={{ fontSize:10, color:'#64748b', marginBottom:4 }}>Payment Status</div>
+                <div style={{ background:'rgba(255,255,255,0.06)', borderRadius:14, padding:16, border:'1px solid rgba(255,255,255,0.1)' }}>
+                  <div style={{ fontSize:10, color:'rgba(255,255,255,0.5)', marginBottom:4, fontWeight:700, textTransform:'uppercase' }}>CO₂ Saved</div>
+                  <div style={{ fontSize:14, color:'rgba(255,255,255,0.9)', marginBottom:12, fontWeight:700 }}>{(deal.quantityKg * 2.5).toLocaleString()} kg</div>
+                  <div style={{ fontSize:10, color:'rgba(255,255,255,0.5)', marginBottom:4, fontWeight:700, textTransform:'uppercase' }}>Carbon Credit</div>
+                  <div style={{ fontSize:14, color:'rgba(255,255,255,0.9)', marginBottom:12, fontWeight:700 }}>₹{Math.round(deal.quantityKg * 2.5 * 0.85).toLocaleString()}</div>
+                  <div style={{ fontSize:10, color:'rgba(255,255,255,0.5)', marginBottom:4, fontWeight:700, textTransform:'uppercase' }}>Transaction Ref</div>
+                  <div style={{ fontSize:14, color:'rgba(255,255,255,0.9)', marginBottom:12, fontWeight:700 }}>TXN-{dealId.slice(0,6).toUpperCase()}</div>
+                  <div style={{ fontSize:10, color:'rgba(255,255,255,0.5)', marginBottom:4, fontWeight:700, textTransform:'uppercase' }}>Net Payable</div>
+                  <div style={{ fontSize:14, color:'rgba(255,255,255,0.9)', marginBottom:12, fontWeight:700 }}>₹{deal.inrValue.toLocaleString()}</div>
+                  <div style={{ fontSize:10, color:'rgba(255,255,255,0.5)', marginBottom:4, fontWeight:700, textTransform:'uppercase' }}>Payment Status</div>
                   <div style={{ fontSize:14, color:'#fbbf24', fontWeight:700 }}>⏳ PENDING</div>
                 </div>
               </div>
             </div>
             
             {/* Action Buttons */}
-            <div data-html2canvas-ignore="true" style={{ display:'flex', gap:12, marginTop:24, paddingTop:24, borderTop:'1px solid #1a2530' }}>
-              <button onClick={downloadPDF} style={{ flex:1, background:'#00e5b0', color:'#070b0f', border:'none', padding:'12px', borderRadius:8, fontWeight:800, cursor:'pointer', fontSize:14 }}>
+            <div data-html2canvas-ignore="true" style={{ display:'flex', gap:12, marginTop:24, paddingTop:24, borderTop:'1px solid rgba(255,255,255,0.1)' }}>
+              <button onClick={downloadPDF} style={{ flex:1, background:'linear-gradient(90deg,#00e5b0,#4ade80)', color:'#0d1318', border:'none', padding:'12px', borderRadius:12, fontWeight:800, cursor:'pointer', fontSize:14, boxShadow:'0 0 16px rgba(0,229,176,0.3)' }}>
                 ⬇ Download PDF Certificate
               </button>
-              <button onClick={copyLink} style={{ flex:1, background:'#111820', color:'#e2e8f0', border:'1px solid #1a2530', padding:'12px', borderRadius:8, fontWeight:800, cursor:'pointer', fontSize:14 }}>
+              <button onClick={copyLink} style={{ flex:1, background:'rgba(255,255,255,0.06)', color:'rgba(255,255,255,0.9)', border:'1px solid rgba(255,255,255,0.15)', padding:'12px', borderRadius:12, fontWeight:800, cursor:'pointer', fontSize:14, backdropFilter:'blur(8px)' }}>
                 📤 Share Certificate
               </button>
             </div>
@@ -546,7 +552,7 @@ export default function VerifyPage() {
             )}
           </div>
         ) : (
-          <div style={{ marginTop:32, padding:24, background:'rgba(251,191,36,0.05)', border:'1px solid rgba(251,191,36,0.2)', borderRadius:12, textAlign:'center', color:'#fbbf24', fontSize:14, fontWeight:700 }}>
+          <div style={{ marginTop:32, padding:24, background:'rgba(251,191,36,0.08)', border:'1px solid rgba(251,191,36,0.3)', borderRadius:20, textAlign:'center', color:'#fbbf24', fontSize:14, fontWeight:700, backdropFilter:'blur(16px)' }}>
             ⚠ Certificate not yet verified by inspector
           </div>
         )}
@@ -554,25 +560,25 @@ export default function VerifyPage() {
 
       {/* Reject Modal */}
       {showRejectModal && (
-        <div style={{ position:'fixed', inset:0, background:'rgba(0,0,0,0.7)', display:'flex', alignItems:'center', justifyContent:'center', zIndex:2000, padding:24 }}>
-          <div style={{ background:'#0d1318', border:'1px solid #fb7185', borderRadius:16, padding:28, maxWidth:440, width:'100%' }}>
-            <div style={{ fontSize:16, fontWeight:800, color:'#fb7185', marginBottom:16 }}>❌ Reject This Deal</div>
-            <div style={{ fontSize:13, color:'#64748b', marginBottom:12 }}>Provide a reason for rejection. This will be recorded in the audit trail and shared with both factories.</div>
+        <div style={{ position:'fixed', inset:0, background:'rgba(0,0,0,0.8)', backdropFilter:'blur(8px)', display:'flex', alignItems:'center', justifyContent:'center', zIndex:2000, padding:24 }}>
+          <div style={{ background:'rgba(255,255,255,0.08)', border:'1px solid rgba(251,113,133,0.5)', borderRadius:24, padding:30, maxWidth:440, width:'100%', backdropFilter:'blur(20px)', boxShadow:'0 8px 32px rgba(0,0,0,0.6)' }}>
+            <div style={{ fontSize:16, fontWeight:800, color:'#fb7185', marginBottom:16, fontFamily:'Space Grotesk, sans-serif' }}>❌ Reject This Deal</div>
+            <div style={{ fontSize:13, color:'rgba(255,255,255,0.5)', marginBottom:12 }}>Provide a reason for rejection. This will be recorded in the audit trail and shared with both factories.</div>
             <textarea
               value={rejectionReason}
               onChange={e => setRejectionReason(e.target.value)}
               placeholder="e.g. Waste type does not match manifest. Actual material appears to be Battery Acid, not ETP Sludge."
               rows={4}
-              style={{ width:'100%', background:'#111820', border:'1px solid #fb7185', borderRadius:8, padding:'10px 12px', color:'#e2e8f0', fontSize:13, outline:'none', resize:'vertical', fontFamily:'inherit', boxSizing:'border-box', marginBottom:16 }}
+              style={{ width:'100%', background:'rgba(255,255,255,0.06)', border:'1px solid rgba(251,113,133,0.4)', borderRadius:12, padding:'10px 12px', color:'rgba(255,255,255,0.9)', fontSize:13, outline:'none', resize:'vertical', fontFamily:'inherit', boxSizing:'border-box', marginBottom:16 }}
             />
             <div style={{ display:'flex', gap:10 }}>
-              <button onClick={() => setShowRejectModal(false)} style={{ flex:1, background:'#111820', color:'#64748b', border:'1px solid #1a2530', padding:'10px', borderRadius:8, cursor:'pointer', fontWeight:700 }}>
+              <button onClick={() => setShowRejectModal(false)} style={{ flex:1, background:'rgba(255,255,255,0.06)', color:'rgba(255,255,255,0.7)', border:'1px solid rgba(255,255,255,0.12)', padding:'10px', borderRadius:12, cursor:'pointer', fontWeight:700 }}>
                 Cancel
               </button>
               <button
                 onClick={handleReject}
                 disabled={!rejectionReason.trim() || submitting}
-                style={{ flex:1, background: rejectionReason.trim() ? '#fb7185' : '#111820', color: rejectionReason.trim() ? '#070b0f' : '#64748b', border:'none', padding:'10px', borderRadius:8, cursor:'pointer', fontWeight:800 }}
+                style={{ flex:1, background: rejectionReason.trim() ? 'linear-gradient(90deg,#e91e8c,#fb7185)' : 'rgba(255,255,255,0.06)', color: rejectionReason.trim() ? '#ffffff' : 'rgba(255,255,255,0.3)', border:'none', padding:'10px', borderRadius:12, cursor:'pointer', fontWeight:800, boxShadow: rejectionReason.trim() ? '0 0 16px rgba(233,30,140,0.35)' : 'none' }}
               >
                 {submitting ? 'Submitting...' : 'Confirm Reject'}
               </button>

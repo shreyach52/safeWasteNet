@@ -114,12 +114,15 @@ export default function AnalyticsPage() {
 
   return (
     <div className="flex-1 flex flex-col p-6 space-y-6 max-w-7xl mx-auto w-full">
-      <h1 className="text-3xl font-sans font-bold text-foreground">Symbiosis <span className="text-teal-accent">Network</span></h1>
-      <p className="text-muted-foreground font-mono">Live visualization of circular material flows across India.</p>
+      <div className="flex flex-col">
+        <h1 className="text-3xl font-sans font-bold text-white">Symbiosis <span className="bg-gradient-to-r from-[#e91e8c] to-[#3b82f6] bg-clip-text text-transparent">Network</span></h1>
+        <div className="heading-accent" />
+      </div>
+      <p className="text-white/60 font-sans text-sm">Live visualization of circular material flows across India.</p>
 
       <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
         <div className="lg:col-span-3">
-          <Card className="overflow-hidden border-teal-accent/20 bg-surface/50">
+          <Card className="overflow-hidden border-white/15 bg-white/6 backdrop-blur-xl">
             <CardContent className="p-0">
                <div ref={containerRef} className="w-full h-[600px] relative">
                  {/* D3 injects here */}
@@ -129,27 +132,27 @@ export default function AnalyticsPage() {
         </div>
 
         <div className="lg:col-span-1 space-y-4">
-          <Card className="h-full border-purple-accent/20">
+          <Card className="h-full border-white/15 bg-white/6 backdrop-blur-xl">
              <CardContent className="p-6">
-               <h3 className="font-bold text-lg mb-4 text-purple-accent border-b border-purple-accent/20 pb-2">Factory Details</h3>
+               <h3 className="font-bold text-lg mb-4 text-white border-b border-white/10 pb-2 font-sans">Factory Details</h3>
                
                {selectedNode ? (
-                 <div className="space-y-4 animate-in fade-in slide-in-from-right-4 duration-300">
+                 <div className="space-y-4 animate-in fade-in slide-in-from-right-4 duration-300 font-sans">
                     <div>
-                      <span className="text-xs text-muted-foreground font-mono">Name</span>
-                      <p className="text-foreground font-bold">{selectedNode.name}</p>
+                      <span className="text-xs text-white/50 uppercase font-bold tracking-wider">Name</span>
+                      <p className="text-white font-bold text-base">{selectedNode.name}</p>
                     </div>
                     <div>
-                      <span className="text-xs text-muted-foreground font-mono">Location</span>
-                      <p className="text-foreground">{selectedNode.city}</p>
+                      <span className="text-xs text-white/50 uppercase font-bold tracking-wider">Location</span>
+                      <p className="text-white/90">{selectedNode.city}</p>
                     </div>
                     <div>
-                      <span className="text-xs text-muted-foreground font-mono">Category</span>
-                      <p className="text-foreground">{selectedNode.category}</p>
+                      <span className="text-xs text-white/50 uppercase font-bold tracking-wider">Category</span>
+                      <p className="text-white/90">{selectedNode.category}</p>
                     </div>
                  </div>
                ) : (
-                 <p className="text-muted-foreground text-sm flex items-center justify-center h-40 text-center font-mono">
+                 <p className="text-white/50 text-sm flex items-center justify-center h-40 text-center font-sans">
                     Click a node on the graph to view details and highlight its active exchange edges.
                  </p>
                )}

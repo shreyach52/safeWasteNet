@@ -29,27 +29,30 @@ export default function Home() {
         transition={{ duration: 0.8 }}
         className="max-w-4xl mx-auto space-y-8"
       >
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-accent/10 text-teal-accent text-sm font-medium border border-teal-accent/20 mb-4">
+        <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/10 text-white text-xs font-bold border border-white/20 backdrop-blur-md shadow-lg mb-2">
           <span className="relative flex h-2 w-2">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-teal-accent opacity-75"></span>
-            <span className="relative inline-flex rounded-full h-2 w-2 bg-teal-accent"></span>
+            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#e91e8c] opacity-75"></span>
+            <span className="relative inline-flex rounded-full h-2 w-2 bg-[#e91e8c]"></span>
           </span>
           Live Exchange Ecosystem
         </div>
 
-        <h1 className="text-5xl md:text-7xl font-sans font-bold tracking-tighter text-transparent bg-clip-text bg-gradient-to-r from-teal-accent via-white to-purple-accent">
-          Turn Pollution Into Profit
-        </h1>
+        <div className="flex flex-col items-center">
+          <h1 className="text-5xl md:text-7xl font-sans font-bold tracking-tight text-white">
+            Turn Pollution Into Profit
+          </h1>
+          <div className="heading-accent" />
+        </div>
         
-        <p className="text-xl text-muted-foreground font-mono max-w-2xl mx-auto">
+        <p className="text-lg text-white/70 max-w-2xl mx-auto leading-relaxed">
           The AI-powered industrial waste brokerage platform. One factory's chemical waste becomes another factory's raw material.
         </p>
 
-        <div className="pt-8 pb-12 flex justify-center">
+        <div className="pt-6 pb-10 flex justify-center">
           <Button 
             variant="accent" 
             size="lg" 
-            className="h-14 px-8 text-lg rounded-full group"
+            className="h-14 px-10 text-lg rounded-xl group shadow-[0_0_30px_rgba(233,30,140,0.4)]"
             onClick={() => router.push('/list-waste')}
           >
             List Your Waste
@@ -57,38 +60,44 @@ export default function Home() {
           </Button>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-12 border-t border-teal-accent/10">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-10 border-t border-white/10">
           <motion.div 
-            whileHover={{ scale: 1.05 }}
-            className="p-6 rounded-2xl bg-surface/50 border border-teal-accent/10 backdrop-blur"
+            whileHover={{ scale: 1.03 }}
+            className="p-6 rounded-3xl bg-white/6 border border-white/12 backdrop-blur-xl shadow-[0_8px_32px_rgba(0,0,0,0.4)] hover:border-white/25 transition-all"
           >
-            <Recycle className="h-8 w-8 text-teal-accent mx-auto mb-4" />
-            <h3 className="text-3xl font-mono font-bold text-foreground">
-              {divertedKg.toLocaleString()} <span className="text-lg text-muted-foreground">kg</span>
+            <div className="w-12 h-12 rounded-2xl bg-[#00e5b0]/15 border border-[#00e5b0]/30 flex items-center justify-center mx-auto mb-4">
+              <Recycle className="h-6 w-6 text-[#00e5b0]" />
+            </div>
+            <h3 className="text-3xl font-bold text-white font-sans">
+              {divertedKg.toLocaleString('en-IN')} <span className="text-base text-white/50 font-normal">kg</span>
             </h3>
-            <p className="text-sm text-teal-accent/80 mt-2">Diverted from landfill</p>
+            <p className="text-xs text-white/60 mt-2 font-medium">Diverted from landfill</p>
           </motion.div>
 
           <motion.div 
-            whileHover={{ scale: 1.05 }}
-            className="p-6 rounded-2xl bg-surface/50 border border-green-accent/10 backdrop-blur"
+            whileHover={{ scale: 1.03 }}
+            className="p-6 rounded-3xl bg-white/6 border border-white/12 backdrop-blur-xl shadow-[0_8px_32px_rgba(0,0,0,0.4)] hover:border-white/25 transition-all"
           >
-            <Leaf className="h-8 w-8 text-green-accent mx-auto mb-4" />
-            <h3 className="text-3xl font-mono font-bold text-foreground">
-              {co2Saved.toLocaleString()} <span className="text-lg text-muted-foreground">kg</span>
+            <div className="w-12 h-12 rounded-2xl bg-[#4ade80]/15 border border-[#4ade80]/30 flex items-center justify-center mx-auto mb-4">
+              <Leaf className="h-6 w-6 text-[#4ade80]" />
+            </div>
+            <h3 className="text-3xl font-bold text-white font-sans">
+              {co2Saved.toLocaleString('en-IN')} <span className="text-base text-white/50 font-normal">kg</span>
             </h3>
-            <p className="text-sm text-green-accent/80 mt-2">CO₂ Emissions Saved</p>
+            <p className="text-xs text-white/60 mt-2 font-medium">CO₂ Emissions Saved</p>
           </motion.div>
 
           <motion.div 
-            whileHover={{ scale: 1.05 }}
-            className="p-6 rounded-2xl bg-surface/50 border border-amber-accent/10 backdrop-blur"
+            whileHover={{ scale: 1.03 }}
+            className="p-6 rounded-3xl bg-white/6 border border-white/12 backdrop-blur-xl shadow-[0_8px_32px_rgba(0,0,0,0.4)] hover:border-white/25 transition-all"
           >
-            <span className="text-amber-accent font-bold text-3xl block mb-4">₹</span>
-            <h3 className="text-3xl font-mono font-bold text-foreground">
-              {inrRecovered.toLocaleString()}
+            <div className="w-12 h-12 rounded-2xl bg-[#fbbf24]/15 border border-[#fbbf24]/30 flex items-center justify-center mx-auto mb-4">
+              <IndianRupee className="h-6 w-6 text-[#fbbf24]" />
+            </div>
+            <h3 className="text-3xl font-bold text-white font-sans">
+              ₹{inrRecovered.toLocaleString('en-IN')}
             </h3>
-            <p className="text-sm text-amber-accent/80 mt-2">Value Recovered</p>
+            <p className="text-xs text-white/60 mt-2 font-medium">Value Recovered</p>
           </motion.div>
         </div>
       </motion.div>

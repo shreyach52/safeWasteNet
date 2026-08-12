@@ -53,21 +53,21 @@ export default function LeaderboardPage() {
   const trendColor = (t:string) => t==='↑'?'#4ade80':t==='↓'?'#fb7185':'#64748b'
 
   return (
-    <div style={{ minHeight:'100vh', background:'#070b0f', paddingBottom:60 }}>
+    <div style={{ minHeight:'100vh', paddingBottom:60 }}>
 
       {/* Header */}
-      <div style={{ padding:'16px 24px', borderBottom:'1px solid #1a2530', display:'flex', justifyContent:'space-between', alignItems:'center', flexWrap:'wrap', gap:12 }}>
+      <div style={{ padding:'16px 24px', borderBottom:'1px solid rgba(255,255,255,0.1)', background:'rgba(255,255,255,0.03)', backdropFilter:'blur(16px)', display:'flex', justifyContent:'space-between', alignItems:'center', flexWrap:'wrap', gap:12 }}>
         <div style={{ display:'flex', alignItems:'center', gap:12 }}>
-          <button onClick={() => router.push('/dashboard')} style={{ background:'none', border:'none', color:'#64748b', cursor:'pointer', fontSize:20 }}>←</button>
+          <button onClick={() => router.push('/dashboard')} style={{ background:'none', border:'none', color:'rgba(255,255,255,0.7)', cursor:'pointer', fontSize:20 }}>←</button>
           <div>
-            <div style={{ color:'#fbbf24', fontWeight:900, fontSize:18 }}>🏆 City Circularity Leaderboard</div>
-            <div style={{ fontSize:11, color:'#64748b' }}>Live · Public · Updated every hour</div>
+            <div style={{ color:'#ffffff', fontWeight:800, fontSize:18, fontFamily:'Space Grotesk, sans-serif' }}>🏆 City Circularity Leaderboard</div>
+            <div style={{ fontSize:11, color:'rgba(255,255,255,0.5)' }}>Live · Public · Updated every hour</div>
           </div>
         </div>
         <div style={{ display:'flex', gap:8, alignItems:'center' }}>
-          <div style={{ width:8, height:8, borderRadius:'50%', background:'#4ade80', boxShadow:'0 0 6px #4ade80' }} />
+          <div style={{ width:8, height:8, borderRadius:'50%', background:'#4ade80', boxShadow:'0 0 8px #4ade80' }} />
           <span style={{ fontSize:12, color:'#4ade80', fontWeight:700 }}>LIVE</span>
-          <button onClick={copyLink} style={{ background:'#111820', color: copied?'#4ade80':'#e2e8f0', border:'1px solid #1a2530', padding:'8px 16px', borderRadius:8, cursor:'pointer', fontWeight:700, fontSize:12 }}>
+          <button onClick={copyLink} style={{ background:'rgba(255,255,255,0.1)', color: copied?'#4ade80':'#ffffff', border:'1px solid rgba(255,255,255,0.15)', padding:'8px 16px', borderRadius:12, cursor:'pointer', fontWeight:700, fontSize:12, backdropFilter:'blur(12px)' }}>
             {copied ? '✅ Copied!' : '🔗 Share Link'}
           </button>
         </div>
@@ -83,17 +83,17 @@ export default function LeaderboardPage() {
             { val:'₹5.08L',    label:'Value Recovered',   color:'#fbbf24' },
             { val:'76 deals',  label:'Completed Deals',   color:'#a78bfa' },
           ].map(s => (
-            <div key={s.label} style={{ background:'#0d1318', border:'1px solid #1a2530', borderRadius:10, padding:'14px', textAlign:'center' }}>
-              <div style={{ fontWeight:900, fontSize:16, color:s.color }}>{s.val}</div>
-              <div style={{ fontSize:10, color:'#64748b', marginTop:4 }}>{s.label}</div>
+            <div key={s.label} style={{ background:'rgba(255,255,255,0.06)', border:'1px solid rgba(255,255,255,0.12)', borderRadius:16, padding:'16px', textAlign:'center', backdropFilter:'blur(16px)', boxShadow:'0 4px 20px rgba(0,0,0,0.3)' }}>
+              <div style={{ fontWeight:800, fontSize:17, color:s.color, fontFamily:'Space Grotesk, sans-serif' }}>{s.val}</div>
+              <div style={{ fontSize:11, color:'rgba(255,255,255,0.5)', marginTop:4, fontWeight:600 }}>{s.label}</div>
             </div>
           ))}
         </div>
 
         {/* Tabs */}
-        <div style={{ display:'flex', gap:8, marginBottom:20 }}>
+        <div style={{ display:'flex', gap:10, marginBottom:20 }}>
           {(['factory','city'] as const).map(t => (
-            <button key={t} onClick={() => setTab(t)} style={{ background: tab===t ? '#fbbf24' : '#111820', color: tab===t ? '#070b0f' : '#64748b', border:'1px solid #1a2530', padding:'9px 24px', borderRadius:8, cursor:'pointer', fontWeight:800, fontSize:13, textTransform:'capitalize' }}>
+            <button key={t} onClick={() => setTab(t)} style={{ background: tab===t ? 'linear-gradient(90deg, #e91e8c, #3b82f6)' : 'rgba(255,255,255,0.06)', color: '#ffffff', border: tab===t ? 'none' : '1px solid rgba(255,255,255,0.12)', padding:'10px 24px', borderRadius:12, cursor:'pointer', fontWeight:700, fontSize:13, textTransform:'capitalize', backdropFilter:'blur(16px)', boxShadow: tab===t ? '0 0 20px rgba(233,30,140,0.4)' : 'none' }}>
               {t === 'factory' ? '🏭 Factory Rankings' : '🏙️ City Rankings'}
             </button>
           ))}
@@ -104,52 +104,52 @@ export default function LeaderboardPage() {
           <>
             {/* Sort */}
             <div style={{ display:'flex', gap:8, marginBottom:16, alignItems:'center' }}>
-              <span style={{ fontSize:12, color:'#64748b' }}>Sort by:</span>
+              <span style={{ fontSize:12, color:'rgba(255,255,255,0.5)' }}>Sort by:</span>
               {[{key:'kg',label:'kg Diverted'},{key:'co2',label:'CO₂ Saved'},{key:'inr',label:'₹ Recovered'}].map(s => (
-                <button key={s.key} onClick={() => setSortBy(s.key as any)} style={{ background: sortBy===s.key?'#0d1318':'transparent', color: sortBy===s.key?'#fbbf24':'#64748b', border:`1px solid ${sortBy===s.key?'#fbbf24':'#1a2530'}`, padding:'5px 12px', borderRadius:6, cursor:'pointer', fontSize:12, fontWeight: sortBy===s.key?700:400 }}>
+                <button key={s.key} onClick={() => setSortBy(s.key as any)} style={{ background: sortBy===s.key?'rgba(255,255,255,0.15)':'transparent', color: sortBy===s.key?'#ffffff':'rgba(255,255,255,0.6)', border:`1px solid ${sortBy===s.key?'rgba(255,255,255,0.3)':'rgba(255,255,255,0.1)'}`, padding:'6px 14px', borderRadius:20, cursor:'pointer', fontSize:12, fontWeight: sortBy===s.key?700:400 }}>
                   {s.label}
                 </button>
               ))}
             </div>
 
             {/* Factory rows */}
-            <div style={{ display:'flex', flexDirection:'column', gap:8 }}>
+            <div style={{ display:'flex', flexDirection:'column', gap:10 }}>
               {sorted.map((f, i) => (
-                <div key={f.name} style={{ background:'#0d1318', border:`1px solid ${i<3?'rgba(251,191,36,0.3)':'#1a2530'}`, borderRadius:12, padding:'14px 18px', display:'flex', alignItems:'center', gap:14, transition:'all 0.2s' }}>
+                <div key={f.name} style={{ background:'rgba(255,255,255,0.06)', border:`1px solid ${i<3?'rgba(233,30,140,0.4)':'rgba(255,255,255,0.12)'}`, borderRadius:16, padding:'14px 20px', display:'flex', alignItems:'center', gap:16, backdropFilter:'blur(16px)', boxShadow:'0 4px 20px rgba(0,0,0,0.3)' }}>
 
                   {/* Rank */}
                   <div style={{ width:32, textAlign:'center', flexShrink:0 }}>
                     {f.badge ? (
                       <span style={{ fontSize:22 }}>{f.badge}</span>
                     ) : (
-                      <span style={{ fontSize:16, fontWeight:900, color:'#64748b' }}>#{f.rank}</span>
+                      <span style={{ fontSize:15, fontWeight:800, color:'rgba(255,255,255,0.5)' }}>#{f.rank}</span>
                     )}
                   </div>
 
                   {/* Name + meta */}
                   <div style={{ flex:1, minWidth:0 }}>
                     <div style={{ display:'flex', alignItems:'center', gap:8, marginBottom:3 }}>
-                      <span style={{ fontWeight:800, fontSize:14, color:'#e2e8f0' }}>{f.name}</span>
+                      <span style={{ fontWeight:800, fontSize:15, color:'#ffffff', fontFamily:'Space Grotesk, sans-serif' }}>{f.name}</span>
                       <span style={{ fontSize:14, color:trendColor(f.trend), fontWeight:700 }}>{f.trend}</span>
                     </div>
-                    <div style={{ fontSize:11, color:'#64748b' }}>{f.city}, {f.state} · {f.industry} · {f.deals} deals</div>
+                    <div style={{ fontSize:12, color:'rgba(255,255,255,0.5)' }}>{f.city}, {f.state} · {f.industry} · {f.deals} deals</div>
                   </div>
 
                   {/* Metrics */}
                   <div style={{ display:'flex', gap:20, flexShrink:0 }}>
                     <div style={{ textAlign:'center' }}>
                       <div style={{ fontWeight:800, color:'#00e5b0', fontSize:13 }}>{f.kgDiverted.toLocaleString()}</div>
-                      <div style={{ fontSize:9, color:'#64748b' }}>kg diverted</div>
+                      <div style={{ fontSize:9, color:'rgba(255,255,255,0.5)' }}>kg diverted</div>
                       <ScoreBar score={f.kgDiverted} max={12400} color='#00e5b0' />
                     </div>
                     <div style={{ textAlign:'center' }}>
                       <div style={{ fontWeight:800, color:'#4ade80', fontSize:13 }}>{f.co2Saved.toLocaleString()}</div>
-                      <div style={{ fontSize:9, color:'#64748b' }}>kg CO₂</div>
+                      <div style={{ fontSize:9, color:'rgba(255,255,255,0.5)' }}>kg CO₂</div>
                       <ScoreBar score={f.co2Saved} max={31360} color='#4ade80' />
                     </div>
                     <div style={{ textAlign:'center' }}>
                       <div style={{ fontWeight:800, color:'#fbbf24', fontSize:13 }}>₹{(f.inrRecovered/1000).toFixed(0)}k</div>
-                      <div style={{ fontSize:9, color:'#64748b' }}>recovered</div>
+                      <div style={{ fontSize:9, color:'rgba(255,255,255,0.5)' }}>recovered</div>
                       <ScoreBar score={f.inrRecovered} max={126480} color='#fbbf24' />
                     </div>
                   </div>
@@ -161,30 +161,30 @@ export default function LeaderboardPage() {
 
         {/* CITY TAB */}
         {tab === 'city' && (
-          <div style={{ display:'flex', flexDirection:'column', gap:8 }}>
+          <div style={{ display:'flex', flexDirection:'column', gap:10 }}>
             {CITIES.map((c, i) => (
-              <div key={c.city} style={{ background:'#0d1318', border:`1px solid ${i<3?'rgba(251,191,36,0.3)':'#1a2530'}`, borderRadius:12, padding:'14px 18px', display:'flex', alignItems:'center', gap:14 }}>
+              <div key={c.city} style={{ background:'rgba(255,255,255,0.06)', border:`1px solid ${i<3?'rgba(233,30,140,0.4)':'rgba(255,255,255,0.12)'}`, borderRadius:16, padding:'14px 20px', display:'flex', alignItems:'center', gap:16, backdropFilter:'blur(16px)', boxShadow:'0 4px 20px rgba(0,0,0,0.3)' }}>
 
                 {/* Rank */}
                 <div style={{ width:32, textAlign:'center', flexShrink:0 }}>
-                  {c.badge ? <span style={{ fontSize:22 }}>{c.badge}</span> : <span style={{ fontSize:16, fontWeight:900, color:'#64748b' }}>#{c.rank}</span>}
+                  {c.badge ? <span style={{ fontSize:22 }}>{c.badge}</span> : <span style={{ fontSize:15, fontWeight:800, color:'rgba(255,255,255,0.5)' }}>#{c.rank}</span>}
                 </div>
 
                 {/* City info */}
                 <div style={{ flex:1 }}>
                   <div style={{ display:'flex', alignItems:'center', gap:8, marginBottom:3 }}>
-                    <span style={{ fontWeight:800, fontSize:15 }}>{c.city}</span>
-                    <span style={{ fontSize:11, color:'#64748b' }}>{c.state}</span>
+                    <span style={{ fontWeight:800, fontSize:15, color:'#ffffff', fontFamily:'Space Grotesk, sans-serif' }}>{c.city}</span>
+                    <span style={{ fontSize:12, color:'rgba(255,255,255,0.5)' }}>{c.state}</span>
                     <span style={{ fontSize:13, color:trendColor(c.trend), fontWeight:700 }}>{c.trend}</span>
                   </div>
-                  <div style={{ fontSize:11, color:'#64748b' }}>{c.factories} factories · {c.kgDiverted.toLocaleString()} kg diverted · {c.co2Saved.toLocaleString()} kg CO₂</div>
+                  <div style={{ fontSize:12, color:'rgba(255,255,255,0.5)' }}>{c.factories} factories · {c.kgDiverted.toLocaleString()} kg diverted · {c.co2Saved.toLocaleString()} kg CO₂</div>
                 </div>
 
                 {/* Circularity Score */}
                 <div style={{ textAlign:'center', flexShrink:0 }}>
                   <div style={{ position:'relative', width:56, height:56, margin:'0 auto' }}>
                     <svg width="56" height="56" style={{ transform:'rotate(-90deg)' }}>
-                      <circle cx="28" cy="28" r="22" fill="none" stroke="#1a2530" strokeWidth="5" />
+                      <circle cx="28" cy="28" r="22" fill="none" stroke="rgba(255,255,255,0.1)" strokeWidth="5" />
                       <circle cx="28" cy="28" r="22" fill="none"
                         stroke={c.circularityScore>=75?'#4ade80':c.circularityScore>=60?'#fbbf24':'#fb7185'}
                         strokeWidth="5"
@@ -196,28 +196,28 @@ export default function LeaderboardPage() {
                       <span style={{ fontSize:13, fontWeight:900, color: c.circularityScore>=75?'#4ade80':c.circularityScore>=60?'#fbbf24':'#fb7185' }}>{c.circularityScore}</span>
                     </div>
                   </div>
-                  <div style={{ fontSize:9, color:'#64748b', marginTop:4 }}>circularity</div>
+                  <div style={{ fontSize:9, color:'rgba(255,255,255,0.5)', marginTop:4 }}>circularity</div>
                 </div>
               </div>
             ))}
 
             {/* City score legend */}
-            <div style={{ background:'#0d1318', border:'1px solid #1a2530', borderRadius:10, padding:'12px 16px', marginTop:8, display:'flex', gap:20, flexWrap:'wrap' }}>
-              <span style={{ fontSize:11, color:'#64748b' }}>Circularity Score =</span>
-              <span style={{ fontSize:11, color:'#4ade80' }}>≥75 Excellent</span>
-              <span style={{ fontSize:11, color:'#fbbf24' }}>60–74 Good</span>
-              <span style={{ fontSize:11, color:'#fb7185' }}>Below 60 Needs work</span>
+            <div style={{ background:'rgba(255,255,255,0.06)', border:'1px solid rgba(255,255,255,0.12)', borderRadius:14, padding:'12px 18px', marginTop:8, display:'flex', gap:20, flexWrap:'wrap', backdropFilter:'blur(16px)' }}>
+              <span style={{ fontSize:11, color:'rgba(255,255,255,0.5)' }}>Circularity Score =</span>
+              <span style={{ fontSize:11, color:'#4ade80', fontWeight:600 }}>≥75 Excellent</span>
+              <span style={{ fontSize:11, color:'#fbbf24', fontWeight:600 }}>60–74 Good</span>
+              <span style={{ fontSize:11, color:'#fb7185', fontWeight:600 }}>Below 60 Needs work</span>
             </div>
           </div>
         )}
 
         {/* Public URL banner */}
-        <div style={{ background:'rgba(251,191,36,0.05)', border:'1px solid rgba(251,191,36,0.2)', borderRadius:12, padding:'14px 18px', marginTop:24, display:'flex', justifyContent:'space-between', alignItems:'center', flexWrap:'wrap', gap:12 }}>
+        <div style={{ background:'rgba(255,255,255,0.06)', border:'1px solid rgba(251,191,36,0.3)', borderRadius:16, padding:'16px 20px', marginTop:24, display:'flex', justifyContent:'space-between', alignItems:'center', flexWrap:'wrap', gap:12, backdropFilter:'blur(16px)' }}>
           <div>
-            <div style={{ fontSize:12, color:'#fbbf24', fontWeight:700, marginBottom:2 }}>🌐 PUBLIC LEADERBOARD URL</div>
-            <div style={{ fontSize:12, color:'#64748b', fontFamily:'monospace' }}>wastexchange.vercel.app/leaderboard</div>
+            <div style={{ fontSize:11, color:'#fbbf24', fontWeight:800, marginBottom:2, letterSpacing:1 }}>🌐 PUBLIC LEADERBOARD URL</div>
+            <div style={{ fontSize:13, color:'rgba(255,255,255,0.7)', fontFamily:'monospace' }}>wastexchange.vercel.app/leaderboard</div>
           </div>
-          <button onClick={copyLink} style={{ background:'#fbbf24', color:'#070b0f', border:'none', padding:'8px 20px', borderRadius:8, fontWeight:800, cursor:'pointer', fontSize:13 }}>
+          <button onClick={copyLink} style={{ background:'linear-gradient(90deg, #e91e8c, #3b82f6)', color:'#ffffff', border:'none', padding:'10px 20px', borderRadius:12, fontWeight:800, cursor:'pointer', fontSize:13, boxShadow:'0 0 20px rgba(233,30,140,0.35)' }}>
             {copied ? '✅ Copied!' : '🔗 Copy & Share'}
           </button>
         </div>

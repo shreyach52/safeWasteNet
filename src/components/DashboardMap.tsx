@@ -38,11 +38,11 @@ export default function DashboardMap({ source, matches }: { source: any, matches
         center={[source.lat, source.lon]} 
         zoom={6} 
         scrollWheelZoom={false} 
-        style={{ height: '100%', width: '100%', borderRadius: '0.75rem', zIndex: 10 }}
+        style={{ height: '100%', width: '100%', borderRadius: '1.25rem', zIndex: 10 }}
     >
       <TileLayer
-        attribution='&copy; <a href="https://www.openstreetmap.org/">OpenStreetMap</a>'
-        url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+        attribution='&copy; <a href="https://carto.com/">CARTO</a>'
+        url="https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png"
       />
       <Marker position={[source.lat, source.lon]} icon={myIcon}>
         <Popup>

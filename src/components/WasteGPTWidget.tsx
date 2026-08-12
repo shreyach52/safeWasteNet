@@ -186,16 +186,18 @@ export default function WasteGPTWidget() {
   };
 
   return (
-    <div style={{ position: 'fixed', bottom: '24px', right: '24px', zIndex: 1000, display: 'flex', flexDirection: 'column', alignItems: 'flex-end', pointerEvents: 'none', fontFamily: 'system-ui, sans-serif' }}>
+    <div style={{ position: 'fixed', bottom: '24px', right: '24px', zIndex: 1000, display: 'flex', flexDirection: 'column', alignItems: 'flex-end', pointerEvents: 'none', fontFamily: 'Space Grotesk, system-ui, sans-serif' }}>
       {/* Chat Panel */}
       <div 
         style={{
-          width: '340px',
-          height: '480px',
-          backgroundColor: '#0d1318',
-          borderRadius: '16px',
-          border: '1px solid #1a2530',
-          boxShadow: '0 8px 32px rgba(0,0,0,0.6)',
+          width: '360px',
+          height: '500px',
+          background: 'rgba(13,11,46,0.85)',
+          backdropFilter: 'blur(24px)',
+          WebkitBackdropFilter: 'blur(24px)',
+          borderRadius: '24px',
+          border: '1px solid rgba(255,255,255,0.12)',
+          boxShadow: '0 8px 40px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.08)',
           marginBottom: '16px',
           display: 'flex',
           flexDirection: 'column',
@@ -209,24 +211,29 @@ export default function WasteGPTWidget() {
       >
         {/* Header bar */}
         <div style={{ 
-          background: 'linear-gradient(to right, #004d40, #00e5b0)', 
-          padding: '12px 16px', 
+          background: 'linear-gradient(135deg, #e91e8c, #7c3aed, #3b82f6)', 
+          padding: '14px 18px', 
           display: 'flex', 
           justifyContent: 'space-between', 
           alignItems: 'center',
-          color: '#070b0f'
+          color: '#ffffff'
         }}>
-          <h3 style={{ margin: 0, fontSize: '15px', fontWeight: 'bold' }}>♻ WasteGPT</h3>
+          <div style={{ display:'flex', alignItems:'center', gap:10 }}>
+            <span style={{ fontSize:20 }}>♻</span>
+            <h3 style={{ margin: 0, fontSize: '16px', fontWeight: 800, letterSpacing: '-0.01em' }}>WasteGPT</h3>
+          </div>
           <button 
             onClick={() => setIsOpen(false)}
             style={{ 
-              background: 'transparent', 
-              border: 'none', 
-              color: '#070b0f', 
-              fontSize: '24px', 
+              background: 'rgba(255,255,255,0.15)', 
+              border: '1px solid rgba(255,255,255,0.2)', 
+              color: '#ffffff', 
+              fontSize: '18px', 
               cursor: 'pointer',
               lineHeight: 1,
-              padding: 0
+              padding: '4px 8px',
+              borderRadius: '8px',
+              backdropFilter: 'blur(8px)'
             }}
           >
             ×
@@ -234,19 +241,20 @@ export default function WasteGPTWidget() {
         </div>
 
         {/* Message list */}
-        <div style={{ flex: 1, overflowY: 'auto', padding: '12px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
+        <div style={{ flex: 1, overflowY: 'auto', padding: '14px', display: 'flex', flexDirection: 'column', gap: '10px' }}>
           {messages.map((msg) => (
             <div key={msg.id} style={{ display: 'flex', justifyContent: msg.sender === 'user' ? 'flex-end' : 'flex-start' }}>
               <div 
                 style={{
                   maxWidth: '85%',
-                  padding: '10px 12px',
+                  padding: '10px 14px',
                   whiteSpace: 'pre-line',
                   fontSize: '13px',
                   lineHeight: '1.6',
+                  borderRadius: msg.sender === 'user' ? '16px 4px 16px 16px' : '4px 16px 16px 16px',
                   ...(msg.sender === 'user' 
-                    ? { backgroundColor: '#00e5b0', color: '#070b0f', borderRadius: '12px 4px 12px 12px' } 
-                    : { backgroundColor: '#111820', color: 'white', borderRadius: '4px 12px 12px 12px' }
+                    ? { background: 'linear-gradient(135deg,#e91e8c,#7c3aed)', color: '#ffffff', boxShadow: '0 4px 12px rgba(233,30,140,0.3)' } 
+                    : { background: 'rgba(255,255,255,0.08)', color: 'rgba(255,255,255,0.9)', border: '1px solid rgba(255,255,255,0.1)' }
                   )
                 }}
               >
@@ -259,20 +267,21 @@ export default function WasteGPTWidget() {
                     }}
                     style={{
                       display: 'block',
-                      marginTop: '8px',
-                      backgroundColor: '#00e5b0',
-                      color: '#070b0f',
+                      marginTop: '10px',
+                      background: 'linear-gradient(90deg,#00e5b0,#4ade80)',
+                      color: '#0d1318',
                       border: 'none',
-                      borderRadius: '4px',
-                      padding: '8px 12px',
+                      borderRadius: '10px',
+                      padding: '8px 14px',
                       fontSize: '12px',
-                      fontWeight: 'bold',
+                      fontWeight: 800,
                       cursor: 'pointer',
                       width: '100%',
-                      transition: 'transform 0.1s'
+                      transition: 'transform 0.15s, box-shadow 0.15s',
+                      boxShadow: '0 0 12px rgba(0,229,176,0.3)'
                     }}
-                    onMouseEnter={e => e.currentTarget.style.transform = 'scale(1.02)'}
-                    onMouseLeave={e => e.currentTarget.style.transform = 'scale(1)'}
+                    onMouseEnter={e => { e.currentTarget.style.transform = 'scale(1.02)'; e.currentTarget.style.boxShadow = '0 0 20px rgba(0,229,176,0.5)' }}
+                    onMouseLeave={e => { e.currentTarget.style.transform = 'scale(1)'; e.currentTarget.style.boxShadow = '0 0 12px rgba(0,229,176,0.3)' }}
                   >
                     🔍 Find Matches →
                   </button>
@@ -284,45 +293,47 @@ export default function WasteGPTWidget() {
         </div>
 
         {/* Input row */}
-        <div style={{ padding: '12px', backgroundColor: '#0d1318', borderTop: '1px solid #1a2530', display: 'flex', gap: '8px' }}>
+        <div style={{ padding: '12px 14px', background: 'rgba(255,255,255,0.03)', borderTop: '1px solid rgba(255,255,255,0.08)', display: 'flex', gap: '10px', alignItems: 'center' }}>
           <input 
             type="text"
             value={input}
             onChange={(e) => setInput(e.target.value)}
             onKeyDown={handleKeyDown}
-            placeholder="Type a message..."
+            placeholder="Describe your industrial waste..."
             style={{
               flex: 1,
-              backgroundColor: '#111820',
-              border: '1px solid #1a2530',
-              borderRadius: '20px',
-              padding: '8px 16px',
-              color: 'white',
+              background: 'rgba(255,255,255,0.07)',
+              border: '1px solid rgba(255,255,255,0.12)',
+              borderRadius: '24px',
+              padding: '9px 16px',
+              color: 'rgba(255,255,255,0.9)',
               fontSize: '13px',
               outline: 'none',
-              transition: 'border-color 0.2s'
+              transition: 'border-color 0.2s, box-shadow 0.2s',
+              backdropFilter: 'blur(8px)'
             }}
-            onFocus={e => e.target.style.borderColor = '#00e5b0'}
-            onBlur={e => e.target.style.borderColor = '#1a2530'}
+            onFocus={e => { e.target.style.borderColor = '#00e5b0'; e.target.style.boxShadow = '0 0 0 2px rgba(0,229,176,0.15)' }}
+            onBlur={e => { e.target.style.borderColor = 'rgba(255,255,255,0.12)'; e.target.style.boxShadow = 'none' }}
           />
           <button
             onClick={handleSend}
             style={{
-              backgroundColor: '#00e5b0',
-              color: '#070b0f',
+              background: 'linear-gradient(135deg,#e91e8c,#3b82f6)',
+              color: '#ffffff',
               border: 'none',
               borderRadius: '50%',
-              width: '36px',
-              height: '36px',
+              width: '38px',
+              height: '38px',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
               cursor: 'pointer',
               flexShrink: 0,
-              transition: 'transform 0.1s'
+              transition: 'transform 0.15s, box-shadow 0.15s',
+              boxShadow: '0 0 12px rgba(233,30,140,0.4)'
             }}
-            onMouseEnter={e => e.currentTarget.style.transform = 'scale(1.1)'}
-            onMouseLeave={e => e.currentTarget.style.transform = 'scale(1)'}
+            onMouseEnter={e => { e.currentTarget.style.transform = 'scale(1.12)'; e.currentTarget.style.boxShadow = '0 0 20px rgba(233,30,140,0.6)' }}
+            onMouseLeave={e => { e.currentTarget.style.transform = 'scale(1)'; e.currentTarget.style.boxShadow = '0 0 12px rgba(233,30,140,0.4)' }}
           >
             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
               <line x1="22" y1="2" x2="11" y2="13"></line>
@@ -336,25 +347,25 @@ export default function WasteGPTWidget() {
       <button 
         onClick={() => setIsOpen(!isOpen)}
         style={{
-          width: '56px',
-          height: '56px',
+          width: '60px',
+          height: '60px',
           borderRadius: '50%',
-          backgroundColor: '#00e5b0',
-          color: '#070b0f',
-          border: 'none',
-          boxShadow: '0 0 20px rgba(0,229,176,0.4)',
-          fontSize: isOpen ? '32px' : '28px',
+          background: isOpen ? 'rgba(255,255,255,0.12)' : 'linear-gradient(135deg,#e91e8c,#7c3aed)',
+          color: '#ffffff',
+          border: isOpen ? '1px solid rgba(255,255,255,0.2)' : 'none',
+          boxShadow: isOpen ? '0 4px 20px rgba(0,0,0,0.4)' : '0 0 28px rgba(233,30,140,0.5)',
+          fontSize: isOpen ? '28px' : '24px',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
           cursor: 'pointer',
-          transition: 'transform 0.2s',
+          transition: 'transform 0.2s, box-shadow 0.2s',
           pointerEvents: 'auto',
           lineHeight: '1',
-          paddingBottom: isOpen ? '4px' : '0'
+          backdropFilter: 'blur(12px)'
         }}
-        onMouseEnter={(e) => e.currentTarget.style.transform = 'scale(1.08)'}
-        onMouseLeave={(e) => e.currentTarget.style.transform = 'scale(1)'}
+        onMouseEnter={(e) => { e.currentTarget.style.transform = 'scale(1.1)'; e.currentTarget.style.boxShadow = '0 0 36px rgba(233,30,140,0.7)' }}
+        onMouseLeave={(e) => { e.currentTarget.style.transform = 'scale(1)'; e.currentTarget.style.boxShadow = isOpen ? '0 4px 20px rgba(0,0,0,0.4)' : '0 0 28px rgba(233,30,140,0.5)' }}
       >
         {isOpen ? '×' : '♻'}
       </button>

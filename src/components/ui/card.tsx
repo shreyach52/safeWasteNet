@@ -2,7 +2,7 @@ import * as React from "react"
 import { cn } from "./button"
 
 const Card = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(({ className, ...props }, ref) => (
-  <div ref={ref} className={cn("rounded-xl border border-teal-accent/20 bg-surface/80 backdrop-blur-md text-foreground shadow hover:shadow-teal-accent/5 transition-all duration-300", className)} {...props} />
+  <div ref={ref} className={cn("rounded-3xl border border-white/12 bg-white/6 backdrop-blur-xl text-white shadow-[0_8px_32px_rgba(0,0,0,0.4)] transition-all duration-300 hover:border-white/20 hover:bg-white/[0.08]", className)} {...props} />
 ))
 Card.displayName = "Card"
 
