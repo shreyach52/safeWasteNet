@@ -78,7 +78,7 @@ A smart platform that:
 
 ## 📦 Installation
 ```bash
-git clone https://github.com/shrustivpatil4-commits/IndustryWaste-web-app.git
+git clone https://github.com/shreyach52/safeWasteNet.git
 cd IndustryWaste-web-app
 npm install
 npm run dev
